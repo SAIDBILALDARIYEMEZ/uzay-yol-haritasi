@@ -1,0 +1,27 @@
+# Uzay Habitatı Yol Haritası
+
+Mimarlık öğrencilerinin bir haftada NASA verisine dayanan, tarayıcıda çalışan 3B bir habitat simülasyonu yapması için 4 sayfalık statik rehber site.
+
+## Yapı
+
+- `index.html`, `gorev.html`, `kaynaklar.html`, `yol-haritasi.html` — sayfalar (yalnızca iskelet)
+- `data/site.json` — başlıklar, tarihler, ana sayfa ve görev metinleri
+- `data/phases.json` — yol haritası fazları (`video`, `dosyalar`, `sapma_notu` alanları dahil)
+- `data/kaynaklar.json` — kaynak listesi
+- `assets/` — CSS, JS ve SVG dokular
+- `docs/`, `kit/` — ileride eklenecek belgeler ve başlangıç kiti
+- `TEYIT-LISTESI.md` — teyit bekleyen bilgiler
+
+İçeriği değiştirmek için yalnızca `data/*.json` dosyalarını düzenle. Metin içinde `` `kod` `` yazımı kod olarak, `TEYİT BEKLİYOR` ise işaretli etiket olarak gösterilir.
+
+## Yerelde çalıştırma
+
+Veriler `fetch` ile yüklendiği için dosyayı doğrudan açmak yerine bir sunucu kullan:
+
+```bash
+python3 -m http.server 8000
+```
+
+Sonra `http://localhost:8000` adresini aç.
+
+Build adımı, framework, CDN ya da dış font yoktur. Tüm bağlantılar göreli olduğundan site başka bir hesaba/adrese taşınabilir.

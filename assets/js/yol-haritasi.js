@@ -1,0 +1,271 @@
+/* Yol haritası: data/phases.json → rota, pop-up, ilerleme (localStorage: yuzey-ilerleme-v1). */
+(function () {
+  'use strict';
+  var Y = window.Yuzey;
+  var ANAHTAR = 'yuzey-ilerleme-v1';
+  var hedef = document.getElementById('yol-icerik');
+
+  var fazlar = [];
+  var bitenler = {};          // { id: true }
+  var kayitCalisiyor = true;
+  var acikFaz = null;
+  var sonOdak = null;
+  var el = {};
+
+  var BAYRAK =
+    '<svg class="bayrak" viewBox="0 0 28 40" aria-hidden="true" focusable="false">' +
+    '<line x1="3" y1="40" x2="3" y2="2" stroke="#F1E8DC" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M4 3h20l-5 6 5 6H4z" fill="#7FB7A4"/></svg>';
+  var TIK =
+    '<svg class="tik" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+    '<path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#7FB7A4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ---------- durum ---------- */
+  function yukle() {
+    var v = Y.depo.oku(ANAHTAR);
+    bitenler = {};
+    if (v && Array.isArray(v.bitenler)) {
+      v.bitenler.forEach(function (id) { bitenler[id] = true; });
+    }
+  }
+  function kaydet() {
+    var liste = fazlar.filter(function (f) { return bitenler[f.id]; }).map(function (f) { return f.id; });
+    kayitCalisiyor = Y.depo.yaz(ANAHTAR, { surum: 1, bitenler: liste });
+    el.depoUyari.hidden = kayitCalisiyor;
+  }
+  function aktifId() {
+    for (var i = 0; i < fazlar.length; i++) if (!bitenler[fazlar[i].id]) return fazlar[i].id;
+    return null;
+  }
+  function fazBul(id) {
+    for (var i = 0; i < fazlar.length; i++) if (String(fazlar[i].id) === String(id)) return fazlar[i];
+    return null;
+  }
+
+  /* ---------- rota ---------- */
+  function durakHtml(f, i) {
+    return '<li class="durak" data-id="' + Y.esc(f.id) + '">' +
+      '<button type="button" class="durak-btn" aria-haspopup="dialog">' +
+        '<span class="isaret">' + BAYRAK + '<span class="durak-no">' + Y.esc(f.id) + '</span></span>' +
+        '<span class="durak-metin">' +
+          '<span class="kod">FAZ ' + Y.esc(f.id) + '</span>' +
+          '<span class="durak-ad">' + Y.fmt(f.ad) + '</span>' +
+          '<span class="durak-kisa">' + Y.fmt(f.kisa) + '</span>' +
+          '<span class="durum"></span>' +
+        '</span>' +
+      '</button>' +
+      (i < fazlar.length - 1 ? '<span class="yol" aria-hidden="true"></span>' : '') +
+    '</li>';
+  }
+
+  function guncelle() {
+    var aktif = aktifId();
+    var sayi = 0;
+    Array.prototype.forEach.call(el.rota.querySelectorAll('.durak'), function (li) {
+      var id = li.getAttribute('data-id');
+      var f = fazBul(id);
+      var bitti = !!bitenler[f.id];
+      if (bitti) sayi++;
+      var ak = String(aktif) === id;
+      li.classList.toggle('bitti', bitti);
+      li.classList.toggle('aktif', ak);
+      var durum = bitti ? 'Tamamlandı' : ak ? 'Sıradaki' : 'Bekliyor';
+      li.querySelector('.durum').innerHTML = (bitti ? TIK : '') + durum;
+      li.querySelector('.durak-btn').setAttribute('aria-label', 'Faz ' + f.id + ': ' + f.ad + ' — ' + durum + '. Ayrıntıları aç.');
+      if (ak) li.querySelector('.durak-btn').setAttribute('aria-current', 'step');
+      else li.querySelector('.durak-btn').removeAttribute('aria-current');
+    });
+    var top = fazlar.length;
+    el.ilerlemeMetin.textContent = sayi + '/' + top + ' faz tamamlandı';
+    el.ilerlemeDolgu.style.width = (top ? (sayi / top) * 100 : 0) + '%';
+    el.ilerleme.setAttribute('aria-valuenow', String(sayi));
+    el.ilerleme.setAttribute('aria-valuetext', sayi + '/' + top + ' faz tamamlandı');
+    if (acikFaz) modalDugmeGuncelle();
+  }
+
+  /* ---------- pop-up ---------- */
+  var SEKMELER = [
+    { id: 'anlatim', ad: 'Anlatım' },
+    { id: 'video', ad: 'Video' },
+    { id: 'dosyalar', ad: 'Ek dosyalar' },
+    { id: 'sapma', ad: 'Sapma notu' }
+  ];
+
+  function liste(ogeler, sinif) {
+    return '<ul class="' + sinif + '">' + (ogeler || []).map(function (o) { return '<li>' + Y.fmt(o) + '</li>'; }).join('') + '</ul>';
+  }
+
+  function panelIcerik(f, sekme) {
+    if (sekme === 'anlatim') {
+      return '<h3 class="kucuk-baslik">Amaç</h3><p>' + Y.fmt(f.amac) + '</p>' +
+        '<h3 class="kucuk-baslik">Yapılacaklar</h3>' + liste(f.yapilacaklar, 'liste') +
+        '<h3 class="kucuk-baslik">Bitti sayılır</h3>' + liste(f.bitti_sayilir, 'kontrol');
+    }
+    if (sekme === 'video') {
+      var v = Y.guvenliUrl(f.video || '');
+      if (v && Y.disMi(v)) {
+        return '<p>Bu fazın videosu dış bir sitede. Sayfaya gömülmez; yeni sekmede açılır.</p>' +
+          Y.baglanti(v, 'Videoyu aç', 'dugme dugme-ikincil');
+      }
+      return '<p class="bos">Video yakında.</p>';
+    }
+    if (sekme === 'dosyalar') {
+      var d = (f.dosyalar || []).filter(function (x) { return x && Y.guvenliUrl(x.url); });
+      if (!d.length) return '<p class="bos">Bu faz için ek dosya yok.</p>';
+      return '<ul class="liste">' + d.map(function (x) { return '<li>' + Y.baglanti(x.url, x.ad || x.url) + '</li>'; }).join('') + '</ul>';
+    }
+    if (sekme === 'sapma') {
+      var s = (f.sapma_notu || '').trim();
+      return '<p class="soluk">Bu fazı plandan farklı yaptıysan burada anlatılır: “Bu fazı ben şöyle yaptım.”</p>' +
+        (s ? '<p>' + Y.fmt(s) + '</p>' : '<p class="bos">Yok.</p>');
+    }
+    return '';
+  }
+
+  function modalKur() {
+    var d = document.createElement('dialog');
+    d.className = 'modal';
+    d.setAttribute('aria-labelledby', 'modal-baslik');
+    d.innerHTML =
+      '<div class="modal-ic">' +
+        '<div class="modal-bas">' +
+          '<div><p class="kod" id="modal-kod"></p><h2 id="modal-baslik"></h2></div>' +
+          '<button type="button" class="kapat" aria-label="Kapat">×</button>' +
+        '</div>' +
+        '<div class="sekmeler" role="tablist" aria-label="Faz bölümleri">' +
+          SEKMELER.map(function (s, i) {
+            return '<button type="button" role="tab" id="sekme-' + s.id + '" aria-controls="panel" data-sekme="' + s.id + '"' +
+              (i === 0 ? ' aria-selected="true"' : ' aria-selected="false" tabindex="-1"') + '>' + s.ad + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="panel" id="panel" role="tabpanel" tabindex="0" aria-labelledby="sekme-anlatim"></div>' +
+        '<div class="modal-alt"><button type="button" class="dugme dugme-ana" id="faz-dugme"></button></div>' +
+      '</div>';
+    document.body.appendChild(d);
+    el.modal = d;
+    el.panel = d.querySelector('#panel');
+    el.fazDugme = d.querySelector('#faz-dugme');
+    el.sekmeler = Array.prototype.slice.call(d.querySelectorAll('[role="tab"]'));
+
+    d.querySelector('.kapat').addEventListener('click', modalKapat);
+    // Dışına (arka plana) tıklayınca kapat.
+    d.addEventListener('click', function (e) { if (e.target === d) modalKapat(); });
+    d.addEventListener('close', modalKapandi);
+
+    el.sekmeler.forEach(function (b, i) {
+      b.addEventListener('click', function () { sekmeSec(b.getAttribute('data-sekme')); });
+      b.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') n = (i + 1) % el.sekmeler.length;
+        else if (e.key === 'ArrowLeft') n = (i - 1 + el.sekmeler.length) % el.sekmeler.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = el.sekmeler.length - 1;
+        if (n !== null) {
+          e.preventDefault();
+          sekmeSec(el.sekmeler[n].getAttribute('data-sekme'));
+          el.sekmeler[n].focus();
+        }
+      });
+    });
+
+    el.fazDugme.addEventListener('click', function () {
+      if (!acikFaz) return;
+      if (bitenler[acikFaz.id]) delete bitenler[acikFaz.id];
+      else bitenler[acikFaz.id] = true;
+      kaydet();
+      guncelle();
+    });
+  }
+
+  function sekmeSec(id) {
+    el.sekmeler.forEach(function (b) {
+      var sec = b.getAttribute('data-sekme') === id;
+      b.setAttribute('aria-selected', sec ? 'true' : 'false');
+      b.tabIndex = sec ? 0 : -1;
+    });
+    el.panel.setAttribute('aria-labelledby', 'sekme-' + id);
+    el.panel.innerHTML = panelIcerik(acikFaz, id);
+  }
+
+  function modalDugmeGuncelle() {
+    var b = !!bitenler[acikFaz.id];
+    el.fazDugme.textContent = b ? 'Geri al' : 'Fazı bitirdim';
+    el.fazDugme.classList.toggle('dugme-ana', !b);
+    el.fazDugme.classList.toggle('dugme-ikincil', b);
+    el.fazDugme.setAttribute('aria-pressed', b ? 'true' : 'false');
+  }
+
+  function modalAc(f, tetik) {
+    acikFaz = f;
+    sonOdak = tetik || document.activeElement;
+    el.modal.querySelector('#modal-kod').textContent = 'FAZ ' + f.id + ' / ' + (fazlar.length - 1);
+    el.modal.querySelector('#modal-baslik').innerHTML = Y.fmt(f.ad);
+    sekmeSec('anlatim');
+    modalDugmeGuncelle();
+    if (typeof el.modal.showModal === 'function') el.modal.showModal();
+    else el.modal.setAttribute('open', '');
+    el.sekmeler[0].focus();
+  }
+
+  function modalKapat() {
+    if (typeof el.modal.close === 'function' && el.modal.open) el.modal.close();
+    else { el.modal.removeAttribute('open'); modalKapandi(); }
+  }
+
+  function modalKapandi() {
+    acikFaz = null;
+    if (sonOdak && typeof sonOdak.focus === 'function') sonOdak.focus();
+  }
+
+  /* ---------- kurulum ---------- */
+  function ciz(d) {
+    fazlar = (d.fazlar || []).slice();
+    yukle();
+    var h = '<header class="sayfa-bas"><p class="etiket">Yol haritası</p><h1>' + Y.fmt(d.baslik) + '</h1><p class="giris">' + Y.fmt(d.giris) + '</p></header>';
+    h += '<div class="ilerleme-kap">' +
+      '<p class="ilerleme-metin" id="ilerleme-metin"></p>' +
+      '<div class="ilerleme" id="ilerleme" role="progressbar" aria-labelledby="ilerleme-metin" aria-valuemin="0" aria-valuemax="' + fazlar.length + '" aria-valuenow="0">' +
+      '<span class="ilerleme-dolgu"></span></div></div>';
+    h += '<p class="kutu kutu-uyari" id="depo-uyari" hidden>Tarayıcın ilerlemeyi kaydetmeye izin vermiyor. İşaretlerin sayfa yenilenince kaybolur.</p>';
+    h += '<div class="yuzey"><ol class="rota" aria-label="Sekiz faz">' + fazlar.map(durakHtml).join('') + '</ol></div>';
+    h += '<div class="sifirla-kap"><button type="button" class="dugme dugme-sade" id="sifirla">İlerlemeyi sıfırla</button></div>';
+    hedef.innerHTML = h;
+
+    el.rota = hedef.querySelector('.rota');
+    el.ilerleme = hedef.querySelector('#ilerleme');
+    el.ilerlemeMetin = hedef.querySelector('#ilerleme-metin');
+    el.ilerlemeDolgu = hedef.querySelector('.ilerleme-dolgu');
+    el.depoUyari = hedef.querySelector('#depo-uyari');
+
+    // Kaydın çalışıp çalışmadığını baştan dene.
+    var test = Y.depo.yaz(ANAHTAR + '-test', 1);
+    Y.depo.sil(ANAHTAR + '-test');
+    el.depoUyari.hidden = test;
+
+    modalKur();
+    // İlk çizimde bayrak animasyonu oynamasın.
+    el.rota.classList.add('hazirlik');
+    guncelle();
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { el.rota.classList.remove('hazirlik'); });
+    });
+
+    el.rota.addEventListener('click', function (e) {
+      var b = e.target.closest('.durak-btn');
+      if (!b) return;
+      var f = fazBul(b.parentNode.getAttribute('data-id'));
+      if (f) modalAc(f, b);
+    });
+
+    hedef.querySelector('#sifirla').addEventListener('click', function () {
+      if (!window.confirm('Tüm fazların işaretleri kaldırılacak. Emin misin?')) return;
+      bitenler = {};
+      Y.depo.sil(ANAHTAR);
+      guncelle();
+    });
+  }
+
+  Promise.all([Y.veri('data/phases.json'), Y.site.catch(function () { return null; })])
+    .then(function (r) { ciz(r[0]); })
+    .catch(function () { Y.hataGoster(hedef); });
+})();

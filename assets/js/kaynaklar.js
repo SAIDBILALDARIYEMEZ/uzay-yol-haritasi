@@ -1,0 +1,35 @@
+/* Kaynaklar sayfası: data/kaynaklar.json. */
+(function () {
+  'use strict';
+  var Y = window.Yuzey;
+  var hedef = document.getElementById('kaynak-icerik');
+
+  function kart(k) {
+    var bag = k.url
+      ? Y.baglanti(k.url, k.url_metni || 'Kaynağı aç', 'kart-baglanti')
+      : '<p class="kart-baglanti yok">' + Y.fmt(k.url_notu || 'Bağlantı yok') + '</p>';
+    return '<li class="kart kaynak kraterli' + (k.yakinda ? ' yakinda' : '') + '">' +
+      (k.yakinda ? '<span class="rozet">Yakında</span>' : '') +
+      '<h3>' + Y.fmt(k.ad) + '</h3>' +
+      '<p>' + Y.fmt(k.ne_ise_yarar) + '</p>' +
+      '<p class="oyunda"><span class="etiket">Oyunda</span> ' + Y.fmt(k.oyunda) + '</p>' +
+      (k.not ? '<p class="kutu kutu-not">' + Y.fmt(k.not) + '</p>' : '') +
+      bag + '</li>';
+  }
+
+  Promise.all([Y.veri('data/kaynaklar.json'), Y.site.catch(function () { return null; })]).then(function (r) {
+    var d = r[0];
+    var gr = d.gruplar || [];
+    var h = '<header class="sayfa-bas"><p class="etiket">Kaynaklar</p><h1>' + Y.fmt(d.baslik) + '</h1><p class="giris">' + Y.fmt(d.giris) + '</p></header>';
+    h += '<nav class="icindekiler" aria-label="Gruplar"><ol>' +
+      gr.map(function (g) { return '<li><a href="#' + Y.esc(g.id) + '">' + Y.esc(g.kod) + ' · ' + Y.fmt(g.baslik) + '</a></li>'; }).join('') +
+      '</ol></nav>';
+    gr.forEach(function (g) {
+      h += '<section class="grup" id="' + Y.esc(g.id) + '" aria-labelledby="g-' + Y.esc(g.id) + '">' +
+        '<h2 class="bolum-baslik" id="g-' + Y.esc(g.id) + '"><span class="no">' + Y.esc(g.kod) + '</span> ' + Y.fmt(g.baslik) + '</h2>' +
+        '<ul class="kartlar">' + (g.kartlar || []).map(kart).join('') + '</ul></section>';
+    });
+    if (d.uyari) h += '<p class="kutu kutu-uyari" role="note"><strong>Dikkat:</strong> ' + Y.fmt(d.uyari) + '</p>';
+    hedef.innerHTML = h;
+  }).catch(function () { Y.hataGoster(hedef); });
+})();
