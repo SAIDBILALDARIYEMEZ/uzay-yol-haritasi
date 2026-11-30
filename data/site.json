@@ -1,0 +1,150 @@
+{
+  "site": {
+    "baslik": "Uzay Habitatı Yol Haritası",
+    "alt_baslik": "Bir hafta. Gerçek NASA verisi. Kendi habitat simülasyonun.",
+    "altbilgi": "Uzay Habitatı Yol Haritası · Mimarlık öğrencileri için bir hafta süren uzay habitatı simülasyonu çalışmasının rehberi.",
+    "altbilgi_not": "Bu site statiktir; hesap, sunucu ya da veritabanı yoktur. İlerlemen yalnızca kendi tarayıcında saklanır."
+  },
+  "tarihler": [
+    { "tarih": "8 Aralık 2026", "etiket": "Başlangıç" },
+    { "tarih": "15 Aralık 2026", "etiket": "Değerlendirme günü" },
+    { "tarih": "Ocak 2027", "etiket": "Final jüri (gün: TEYİT BEKLİYOR)" }
+  ],
+  "ana": {
+    "tanitim": [
+      "Bu çalışmada mimarlık öğrencileri, NASA verilerine dayanan bir uzay habitatı simülasyonunu tarayıcıda çalışan 3B bir oyun olarak tasarlayacak ve kodlayacak.",
+      "Oyuncu bir Ay ya da Mars üssü kuracak, modülleri yerleştirecek ve kararlarının sonucunu ekranda görecek.",
+      "Bu site, o yolculukta adım adım ne yapılacağını gösteren bir rehberdir: neyi okuyacağını, hangi aracı ne zaman kullanacağını ve bir aşamanın ne zaman bitmiş sayılacağını burada bulursun."
+    ],
+    "adimlar_baslik": "Nasıl çalışır?",
+    "adimlar": [
+      {
+        "baslik": "Yol haritasını aç",
+        "metin": "Sekiz faz var. Her fazın içinde ne yapılacağı ve ne zaman bitmiş sayılacağı yazıyor."
+      },
+      {
+        "baslik": "Kendi takımınla yap",
+        "metin": "Claude, Tripo ve three.js ile ürettiğin şeyi her fazın sonunda kontrol listesine göre gözden geçir."
+      },
+      {
+        "baslik": "Fazı bitirince işaretle",
+        "metin": "Yüzeyde bayrağın dikilsin. İlerlemen bu cihazda saklanır ve her açtığında görünür."
+      }
+    ],
+    "tarihler_baslik": "Önemli tarihler",
+    "cta_birincil": { "metin": "Yol haritasına başla", "href": "./yol-haritasi.html" },
+    "cta_ikincil": { "metin": "Görevi oku", "href": "./gorev.html" }
+  },
+  "gorev": {
+    "baslik": "Görev",
+    "giris": "Ne yapacağız, neden yapacağız, sonunda ne teslim edeceğiz? Bu sayfa çalışmanın çerçevesini anlatır.",
+    "bolumler": [
+      {
+        "id": "arka-plan",
+        "baslik": "Arka plan",
+        "bloklar": [
+          { "tur": "p", "metin": "Bu çalışma, NASA Space Apps Challenge'daki \"Build a Junior Astronaut Mission Trainer\" (Genç Astronot Görev Eğitmeni Oluştur) zorluğundan esinleniyor. Resmî metni değil, fikrini temel alıyoruz." },
+          { "tur": "p", "metin": "Konu şu: Uzun bir uzay görevinde astronotlar hayatta kalmak ve yeni bir ortama uyum sağlamak için nelere dikkat eder? Bir habitat; hava, su, enerji ve yiyecek dengesini kurarak nasıl ayakta kalır? Biz bu soruya mimarlık gözüyle bakıyoruz: yaşam alanı nasıl planlanır, modüller nasıl bir araya gelir, yerleşim kararları mürettebatı nasıl etkiler?" },
+          { "tur": "not", "metin": "Zorluğun resmî sayfa bağlantısı: TEYİT BEKLİYOR." }
+        ]
+      },
+      {
+        "id": "amac",
+        "baslik": "Amaç",
+        "bloklar": [
+          { "tur": "p", "metin": "Oyuncunun bir Ay ya da Mars üssünü kurup yönettiği, verdiği kararların sonuçlarını gördüğü ve NASA verisine dayanan bir simülasyon yapmak." }
+        ]
+      },
+      {
+        "id": "ne-ureteceksin",
+        "baslik": "Ne üreteceksin?",
+        "bloklar": [
+          { "tur": "p", "metin": "Tarayıcıda çalışan, kurulum gerektirmeyen 3B bir habitat simülasyonu. Parçaları:" },
+          { "tur": "liste", "ogeler": [
+            "3B yapı modelleri (yaşam, enerji, su, gıda, laboratuvar, koridor gibi modüller)",
+            "Modüllerin birbirine bağlanma kuralları",
+            "Tek ekranda gösterge paneli",
+            "Kütüphane / rehber bölümü (oyundaki bilgilerin kaynaklarıyla birlikte)",
+            "Görev başarı yüzdesi"
+          ] }
+        ]
+      },
+      {
+        "id": "ilkeler",
+        "baslik": "Tasarım ilkeleri",
+        "bloklar": [
+          { "tur": "p", "metin": "İyi bir simülasyon için taslak ilkeler. Takım olarak tartışıp kendinize göre netleştirin." },
+          { "tur": "liste", "ogeler": [
+            "Tek bir ana gösterge paneli olsun; bilgi ekranın her yerine dağılmasın.",
+            "Yazı yerine görsel gösterge kullan. Örneğin oksijen düşünce kırmızı yanıp sönen bir simge.",
+            "Harita ya gerçekten işe yarasın ya da hiç olmasın.",
+            "Görev başarısı yüzde olarak görünsün.",
+            "Modüller yerleşince birbirine bağlansın. Yan yana gelme kuralları olsun (örneğin enerji modülü yaşam modülüne yakınsa verim artar); böylece yerleşimin bir anlamı olur.",
+            "Gerçek NASA verisi ile oyun kuralını birbirine karıştırma. Bir kuralı siz uydurduysanız onu \"oyun kuralı\" diye belirtin, NASA verisi gibi sunmayın.",
+            "Mümkünse gerçek bir Ay ya da Mars iniş bölgesi ve arazi verisi kullan.",
+            "Oyun süresi kısa olsun; birkaç dakikada bir tur tamamlanabilsin."
+          ] }
+        ]
+      },
+      {
+        "id": "teslim",
+        "baslik": "Ne teslim edilir?",
+        "bloklar": [
+          { "tur": "liste", "ogeler": [
+            "Çalışan oyunun bağlantısı (herkesin açabileceği bir adres)",
+            "Kısa bir sunum",
+            "Verdiğiniz kararların kısa günlüğü (ne denediniz, neyi neden değiştirdiniz)"
+          ] },
+          { "tur": "not", "metin": "Resmî teslim formatı: TEYİT BEKLİYOR." }
+        ]
+      },
+      {
+        "id": "degerlendirme",
+        "baslik": "Değerlendirme (taslak)",
+        "bloklar": [
+          { "tur": "p", "metin": "Aşağıdaki başlıklar bir taslaktır." },
+          { "tur": "tablo", "basliklar": ["Başlık", "Neye bakılır?"], "satirlar": [
+            ["Bilimsel doğruluk", "NASA verisi doğru ve kaynağıyla kullanılmış mı? Oyun kuralı ile veri ayrılmış mı?"],
+            ["Mimari / mekânsal kurgu", "Modüllerin yerleşimi ve bağlantıları anlamlı mı? Yerleşim kararları oyunu etkiliyor mu?"],
+            ["Kullanıcı deneyimi", "Gösterge paneli okunaklı mı? Uyarılar zamanında ve anlaşılır mı?"],
+            ["Özgünlük", "Fikir ve görsel dil takıma ait mi? Başka bir oyunun kopyası değil mi?"],
+            ["Sunum", "Problem, veri, kurallar ve öğrenilenler açıkça anlatılmış mı?"]
+          ] },
+          { "tur": "p", "metin": "Ağırlıklar: TEYİT BEKLİYOR." },
+          { "tur": "not", "metin": "Nihai ölçütler jüri ile netleşecek." }
+        ]
+      },
+      {
+        "id": "takvim",
+        "baslik": "Takvim",
+        "bloklar": [
+          { "tur": "tablo", "basliklar": ["Ne zaman", "Ne olacak"], "satirlar": [
+            ["8 Aralık 2026", "Çalışma başlar."],
+            ["15 Aralık 2026 · ilk saat", "Eleştiri."],
+            ["15 Aralık 2026 · ardından", "3 saatlik revizyon."],
+            ["15 Aralık 2026 · son saat", "Tekrar eleştiri. Sıralama yapılmaz."],
+            ["Ocak 2027", "Final jüri (gün: TEYİT BEKLİYOR)."]
+          ] },
+          { "tur": "p", "metin": "Katılımcılara katılım sertifikası verilir. Ödül ayrıntısı: TEYİT BEKLİYOR." }
+        ]
+      },
+      {
+        "id": "calisma-duzeni",
+        "baslik": "Çalışma düzeni",
+        "bloklar": [
+          { "tur": "p", "metin": "Her takım 10 kişiden oluşur. Bir kişi kod editörüdür ve Claude Code ile kodu yazar; diğerleri araştırma, tasarım, test ve içerik üzerinde çalışır." },
+          { "tur": "tablo", "basliklar": ["Rol", "Ne yapar?", "Önerilen kişi"], "satirlar": [
+            ["Kod editörü", "Claude Code ile kodu yazar, takımdan gelen kararları koda dönüştürür, projeyi tek yerde tutar.", "1"],
+            ["Veri araştırmacısı", "NASA kaynaklarından veriyi bulur, her bilginin kaynağını not eder, veri ile oyun kuralını ayırır.", "2"],
+            ["Mekân / plan tasarımcısı", "Modül listesini, yerleşim ve bağlanma kurallarını, iç mekân mantığını çizer.", "2"],
+            ["3B varlık sorumlusu", "Tripo ile modülleri üretir, poligon sayısını düşürür, GLB dosyalarını düzenler.", "2"],
+            ["Arayüz / gösterge sorumlusu", "Tek ekran gösterge panelini, simgeleri ve uyarıları tasarlar.", "1"],
+            ["Test ve cila", "Oyunu dener, hataları listeler, takım dışından test eden kişileri ayarlar.", "1"],
+            ["Sunum", "Karar günlüğünü tutar, sunumu ve ekran görüntülerini hazırlar.", "1"]
+          ] },
+          { "tur": "not", "metin": "Kişi sayıları öneridir. Toplam 10 kişiye tamamlanacak şekilde bir role birden fazla kişi verilebilir, bir kişi birden fazla role yardım edebilir." }
+        ]
+      }
+    ]
+  }
+}

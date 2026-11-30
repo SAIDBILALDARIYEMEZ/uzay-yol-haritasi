@@ -1,0 +1,111 @@
+{
+  "baslik": "Kaynaklar",
+  "giris": "Simülasyonda kullanabileceğin veri kaynakları, esin kaynakları ve araçlar. Her kartta kaynağın ne işe yaradığı ve oyunda neye dönüşebileceği yazıyor.",
+  "uyari": "Oyunda kullandığın her NASA bilgisinin kaynağını göster. Emin olmadığın bilgiyi NASA verisi gibi yazma.",
+  "gruplar": [
+    {
+      "id": "nasa-verileri",
+      "kod": "A",
+      "baslik": "NASA verileri",
+      "kartlar": [
+        {
+          "ad": "NASA Açık API",
+          "ne_ise_yarar": "Birçok NASA veri setine tek bir girişten erişim sağlar.",
+          "oyunda": "Verileri elle kopyalamak yerine oyunun otomatik çekmesi.",
+          "url": "https://api.nasa.gov"
+        },
+        {
+          "ad": "DONKI (Uzay Havası Veritabanı)",
+          "ne_ise_yarar": "Güneş patlamaları ve uzay havası olaylarının kaydını tutar.",
+          "oyunda": "Radyasyon riski olayları (örneğin güneş fırtınası uyarısı).",
+          "url": "https://ccmc.gsfc.nasa.gov/tools/DONKI/"
+        },
+        {
+          "ad": "OSDR (Açık Bilim Veri Deposu)",
+          "ne_ise_yarar": "Uzayda yaşam ve astronot sağlığı araştırmalarının verilerini barındırır.",
+          "oyunda": "Mürettebat sağlığı kuralları için dayanak.",
+          "url": "https://osdr.nasa.gov"
+        },
+        {
+          "ad": "RadLab",
+          "ne_ise_yarar": "Radyasyon dozu ölçümleri.",
+          "oyunda": "Doz sınırı ve korunma kuralları.",
+          "url": "",
+          "url_notu": "Bağlantı: TEYİT BEKLİYOR"
+        },
+        {
+          "ad": "Mars Trek",
+          "ne_ise_yarar": "Gerçek Mars yüzeyi ve arazi haritalarını gösterir.",
+          "oyunda": "Yerleşim alanı ve arazi seçimi.",
+          "url": "https://trek.nasa.gov/mars/"
+        },
+        {
+          "ad": "Moon Trek",
+          "ne_ise_yarar": "Gerçek Ay yüzeyi verisini gösterir.",
+          "oyunda": "İniş bölgesi seçimi.",
+          "url": "https://trek.nasa.gov/moon/"
+        },
+        {
+          "ad": "CSA (Kanada Uzay Ajansı) kaynakları",
+          "ne_ise_yarar": "Space Apps kaynak listesinde yer alan ek veri ve içerikler.",
+          "oyunda": "Ek içerik ve karşılaştırma için ikinci bir kaynak.",
+          "url": "https://www.asc-csa.gc.ca"
+        }
+      ]
+    },
+    {
+      "id": "esin",
+      "kod": "B",
+      "baslik": "Esin kaynağı",
+      "kartlar": [
+        {
+          "ad": "NASA Moonbase Alpha oyunu",
+          "ne_ise_yarar": "NASA'nın Ay üssü temalı oyunu; nasıl bir oyun olabileceğini görmek için.",
+          "oyunda": "Fikir ve karşılaştırma. Kopyalamak için değil, görmek için.",
+          "url": "https://robotics.nasa.gov/moonbase-alpha-nasa-video-game/"
+        }
+      ]
+    },
+    {
+      "id": "araclar",
+      "kod": "C",
+      "baslik": "Araçlar",
+      "kartlar": [
+        {
+          "ad": "Claude",
+          "ne_ise_yarar": "Fikir, araştırma ve kodlama yardımcısı.",
+          "oyunda": "Bu projede: kodu yazar (Claude Code), araştırmayı özetler, Tripo için üretim promptu hazırlar.",
+          "url": "https://claude.ai"
+        },
+        {
+          "ad": "three.js",
+          "ne_ise_yarar": "Tarayıcıda 3B gösterim kütüphanesi.",
+          "oyunda": "Bu projede: habitatı ve modülleri ekranda gösterir.",
+          "url": "https://threejs.org"
+        },
+        {
+          "ad": "Tripo",
+          "ne_ise_yarar": "Metinden ya da çizimden 3B model üretir.",
+          "oyunda": "Bu projede: modüllerin dış görünüşünü üretir.",
+          "not": "Tripo yürünebilir iç mekân üretmez, dış görünüm üretir. İç mekân, plan ve alan mantığıyla kodda çözülür.",
+          "url": "https://developers.tripo3d.ai/tr/docs/cli"
+        }
+      ]
+    },
+    {
+      "id": "baslangic-kiti",
+      "kod": "D",
+      "baslik": "Başlangıç kiti",
+      "kartlar": [
+        {
+          "ad": "Başlangıç kiti",
+          "yakinda": true,
+          "ne_ise_yarar": "Çalışmaya hızlı başlamak için hazır dosyalar. İçerik sonradan eklenecek.",
+          "oyunda": "Faz 0 ve sonrasında kullanılacak başlangıç dosyaları.",
+          "url": "./kit/README.md",
+          "url_metni": "kit/ klasörünü aç"
+        }
+      ]
+    }
+  ]
+}

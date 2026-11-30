@@ -1,0 +1,176 @@
+{
+  "baslik": "Yol haritası",
+  "giris": "Sekiz faz, sekiz durak. Bir durağa dokun; fazın amacını, yapılacakları ve ne zaman bitmiş sayılacağını gör. Bitirince işaretle, bayrağın dikilsin.",
+  "fazlar": [
+    {
+      "id": 0,
+      "ad": "Kurulum",
+      "kisa": "Araçlar hazır",
+      "amac": "Kullanacağın araçlar çalışır hâle gelsin; ilk boş sahne tarayıcıda açılsın.",
+      "yapilacaklar": [
+        "Claude hesabını aç ve Claude Code'u kur.",
+        "Proje için tek bir klasör oluştur; takımın bütün dosyaları burada dursun.",
+        "Node 20 ya da daha yeni bir sürümün kurulu olduğunu kontrol et (`node -v`).",
+        "Tripo CLI'yi kur: `npm i -g tripo-cli`",
+        "Tripo'ya giriş yap: `tripo login`",
+        "Kurulumu denetle: `tripo doctor`",
+        "Kredini kontrol et: `tripo balance`",
+        "Boş bir three.js sayfası hazırla ve tarayıcıda aç."
+      ],
+      "bitti_sayilir": [
+        "Boş three.js sahnesi tarayıcıda açılıyor.",
+        "Tripo komutu yanıt veriyor."
+      ],
+      "video": "",
+      "dosyalar": [],
+      "sapma_notu": ""
+    },
+    {
+      "id": 1,
+      "ad": "Anlama ve araştırma",
+      "kisa": "Görevi ve veriyi anla",
+      "amac": "Görevi ve elindeki veriyi anlamak; neyin gerçek veri, neyin oyun kuralı olacağını baştan görmek.",
+      "yapilacaklar": [
+        "Görev sayfasını baştan sona oku; anlamadığın yerleri not et.",
+        "Kaynaklar sayfasından en az 3 veri kaynağı seç.",
+        "Seçtiğin her kaynak için \"oyunda neye dönüşür\" notu yaz.",
+        "Gerçek bir Ay ya da Mars iniş bölgesi seç ve neden seçtiğini yaz.",
+        "Kullanacağın her bilginin kaynağını bağlantısıyla birlikte kaydet."
+      ],
+      "bitti_sayilir": [
+        "Takımın 1 sayfalık araştırma özeti yazıldı.",
+        "Kullanılacak kaynaklar bağlantılarıyla listelendi.",
+        "İniş bölgesi seçildi."
+      ],
+      "video": "",
+      "dosyalar": [],
+      "sapma_notu": ""
+    },
+    {
+      "id": 2,
+      "ad": "Planlama",
+      "kisa": "Kurallar ve yerleşim",
+      "amac": "Oyunun kuralını ve yerleşimini çizmek; kod yazmadan önce ne yapılacağı kâğıt üstünde netleşsin.",
+      "yapilacaklar": [
+        "Modül listesini çıkar: yaşam, enerji, su, gıda, laboratuvar, koridor ve gerekenler.",
+        "Her modül için neye ihtiyaç duyduğunu ve ne ürettiğini yaz.",
+        "Bağlanma kurallarını belirle: hangi modüller yan yana gelince verim kazanır ya da kaybeder.",
+        "Göstergeler listesini çıkar (enerji, oksijen, su, gıda, mürettebat sağlığı vb.).",
+        "Görev başarı yüzdesinin nasıl hesaplanacağını yaz.",
+        "Tek ekran gösterge paneli için kaba bir taslak çiz.",
+        "Kural tablosunda gerçek veriye dayanan kuralları ve oyun kurallarını ayrı sütunlarda yaz."
+      ],
+      "bitti_sayilir": [
+        "Kural tablosu hazır; veri ve oyun kuralı ayrı sütunlarda.",
+        "Ekran taslağı hazır.",
+        "Takım planı onayladı."
+      ],
+      "video": "",
+      "dosyalar": [],
+      "sapma_notu": ""
+    },
+    {
+      "id": 3,
+      "ad": "Varlıklar",
+      "kisa": "3B modüller",
+      "amac": "Habitatın 3B modüllerini üretmek ve oyuna hazır hâle getirmek.",
+      "yapilacaklar": [
+        "Her modül için bir eskiz ya da kısa bir metin tarifi hazırla.",
+        "Claude ile her modül için üretim promptu yaz.",
+        "Üretmeden önce `--dry-run` ile kredi tahmini al.",
+        "Tripo CLI ile modeli üret.",
+        "Modeli düşük poligona indir; hedef modül başına yaklaşık 25 bin üçgen civarı.",
+        "Modeli GLB olarak projenin varlıklar klasörüne kaydet.",
+        "Kredi sınırı koy; tek seferde çok model üretme, önce bir modülü deneyip sonucu gör."
+      ],
+      "bitti_sayilir": [
+        "Tüm modüller GLB olarak üretildi.",
+        "Modüller three.js sahnesinde görünüyor."
+      ],
+      "video": "",
+      "dosyalar": [],
+      "sapma_notu": ""
+    },
+    {
+      "id": 4,
+      "ad": "Çekirdek",
+      "kisa": "Simülasyon mantığı",
+      "amac": "Simülasyonun mantığını kurmak: yerleşim, kaynaklar, zaman ve olaylar birlikte çalışsın.",
+      "yapilacaklar": [
+        "Modül yerleştirmeyi yap.",
+        "Bağlanma ve komşuluk kurallarını koda dök.",
+        "Kaynak dengesini kur: enerji, oksijen, su, gıda.",
+        "Zamanın ilerlemesini ekle (tur, gün ya da saniye).",
+        "Olaylar ekle; örneğin güneş fırtınası.",
+        "Görev başarı yüzdesini hesapla ve güncelle."
+      ],
+      "bitti_sayilir": [
+        "Yerleşim değişince sayılar değişiyor.",
+        "Kaybetme ve kazanma durumu var."
+      ],
+      "video": "",
+      "dosyalar": [],
+      "sapma_notu": ""
+    },
+    {
+      "id": 5,
+      "ad": "Arayüz",
+      "kisa": "Tek ekran gösterge",
+      "amac": "Oyuncunun durumu tek bakışta okuyabildiği tek ekranlık bir gösterge paneli.",
+      "yapilacaklar": [
+        "Tüm göstergeleri tek panelde topla.",
+        "Yazı yerine simge ve renk kullan.",
+        "Kritik durumda yanıp sönen bir uyarı ekle.",
+        "Harita ekleyeceksen işe yarasın; yaramıyorsa hiç koyma.",
+        "Kütüphane bölümünde kaynağı gösterilmiş bilgiler sun."
+      ],
+      "bitti_sayilir": [
+        "Oyunu ilk kez açan biri açıklama olmadan durumu okuyabiliyor."
+      ],
+      "video": "",
+      "dosyalar": [],
+      "sapma_notu": ""
+    },
+    {
+      "id": 6,
+      "ad": "Test ve cila",
+      "kisa": "Hatasız ve anlaşılır",
+      "amac": "Oyunu hatasız ve anlaşılır hâle getirmek.",
+      "yapilacaklar": [
+        "Takım dışından 2 kişiye oyunu test ettir; ne zorlandıklarını not et.",
+        "Bulunan hataları bir listede topla ve tek tek kapat.",
+        "Kural dengesini ayarla; oyun ne çok kolay ne imkânsız olsun.",
+        "Oyunu telefonda ve bilgisayarda dene.",
+        "Performansa bak: donma ya da takılma var mı?"
+      ],
+      "bitti_sayilir": [
+        "Test notları yazıldı.",
+        "Listelenen düzeltmeler tamamlandı."
+      ],
+      "video": "",
+      "dosyalar": [],
+      "sapma_notu": ""
+    },
+    {
+      "id": 7,
+      "ad": "Yayın ve sunum",
+      "kisa": "Paylaş",
+      "amac": "Oyunu herkesin açabileceği bir adreste yayınlamak ve sunumu hazırlamak.",
+      "yapilacaklar": [
+        "Oyunu çevrimiçi yayınla (GitHub Pages ya da benzeri).",
+        "GitHub Pages için: proje dosyalarını bir GitHub deposuna yükle.",
+        "Depoda Settings → Pages bölümünde yayın kaynağı olarak main dalını ve kök klasörü (root) seç.",
+        "Birkaç dakika bekle, verilen adresi telefonda ve bilgisayarda aç; bağlantıların göreli olduğundan emin ol.",
+        "Kısa sunumu hazırla: problem, veri, kurallar, ekran görüntüleri, öğrenilenler.",
+        "Karar günlüğünü sunuma ekle."
+      ],
+      "bitti_sayilir": [
+        "Herkesin açabileceği bağlantı çalışıyor.",
+        "Sunum hazır."
+      ],
+      "video": "",
+      "dosyalar": [],
+      "sapma_notu": ""
+    }
+  ]
+}
