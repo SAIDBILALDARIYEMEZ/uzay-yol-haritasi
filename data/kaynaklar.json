@@ -1,6 +1,7 @@
 {
   "baslik": "Kaynaklar",
   "giris": "Simülasyonda kullanabileceğin veri kaynakları, esin kaynakları, araçlar ve başlangıç kiti. Her kartta kaynağın ne işe yaradığı ve simülasyonda neye dönüşebileceği yazıyor.",
+  "bilgi_notu": "Bu sayfadaki her şey başlangıç kitinde de var. Burası yalnızca bilgilendirme içindir; kendin bir şey eklemene veya çıkarmana gerek yok.",
   "uyari": "Simülasyonda kullandığın her NASA bilgisinin kaynağını göster. Emin olmadığın bilgiyi NASA verisi gibi yazma; takımın uydurduğu kuralı \"oyun kuralı\" diye belirt.",
   "gruplar": [
     {
@@ -47,7 +48,7 @@
         },
         {
           "ad": "CSA (Kanada Uzay Ajansı) kaynakları",
-          "ne_ise_yarar": "Space Apps kaynak listesinde yer alan ek veri ve içerikler.",
+          "ne_ise_yarar": "Kanada Uzay Ajansı'nın açık veri ve içerikleri.",
           "oyunda": "Ek içerik ve karşılaştırma için ikinci bir kaynak.",
           "url": "https://www.asc-csa.gc.ca"
         }

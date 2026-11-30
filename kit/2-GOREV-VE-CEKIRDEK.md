@@ -6,8 +6,6 @@
 ## 1. Görev
 
 Bir uzay habitatı simülasyonu tasarlayıp **tarayıcıda çalışan 3B bir uygulama** olarak yapıyorsunuz.
-Esin kaynağı: NASA Space Apps Challenge'ın "Build a Junior Astronaut Mission Trainer" zorluğu
-(resmî metin kopyalanmaz; zorluk sayfası bağlantısı sitede).
 
 **Kitle:** üniversite ve doktora öğrencileri, akademisyenler. Ürün bir çocuk oyunu değil;
 yerleşim kararlarının sonuçlarını gösteren bir **simülasyon / tasarım test aracı**. Puan, süre

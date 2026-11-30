@@ -34,6 +34,7 @@
     var d = r[0];
     var gr = d.gruplar || [];
     var h = '<header class="sayfa-bas"><p class="etiket">Kaynaklar</p><h1>' + Y.fmt(d.baslik) + '</h1><p class="giris">' + Y.fmt(d.giris) + '</p></header>';
+    if (d.bilgi_notu) h += '<p class="kutu kutu-uyari" role="note">' + Y.fmt(d.bilgi_notu) + '</p>';
     h += '<nav class="icindekiler" aria-label="Gruplar"><ol>' +
       gr.map(function (g) { return '<li><a href="#' + Y.esc(g.id) + '">' + Y.esc(g.kod) + ' · ' + Y.fmt(g.baslik) + '</a></li>'; }).join('') +
       '</ol></nav>';

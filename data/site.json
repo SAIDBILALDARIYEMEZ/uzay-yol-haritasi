@@ -28,6 +28,10 @@
     "adimlar_baslik": "Nasıl çalışır?",
     "adimlar": [
       {
+        "baslik": "Claude'u kur",
+        "metin": "Claude Desktop'ı indir ve kur, ücretli planla giriş yap. Kod sekmesi Claude Code'dur. Kurulum videosu Faz 0'dadır."
+      },
+      {
         "baslik": "Başlangıç kitini al",
         "metin": "Beş kit dosyasını indir, Claude'da bir Project'e ekle. Kit, sohbeti danışman ve Claude Code'u kod yazan olarak kurar."
       },
@@ -38,6 +42,27 @@
       {
         "baslik": "Fazı bitirince işaretle",
         "metin": "Yüzeyde bayrağın dikilsin. İlerlemen bu cihazda saklanır ve her açtığında görünür."
+      }
+    ],
+    "rehber_baslik": "Bu sitede neler var?",
+    "rehber": [
+      {
+        "baslik": "Görev",
+        "metin": "Ne yapıyoruz, hangi kurallarla, sonunda ne teslim ediyoruz.",
+        "href": "./gorev.html",
+        "baglanti": "Göreve git"
+      },
+      {
+        "baslik": "Kaynaklar",
+        "metin": "Kullanabileceğin veri kaynakları, araçlar ve başlangıç kiti.",
+        "href": "./kaynaklar.html",
+        "baglanti": "Kaynaklara git"
+      },
+      {
+        "baslik": "Yol haritası",
+        "metin": "8 faz, her fazda ne yapılacağı, video ve ek dosyalar.",
+        "href": "./yol-haritasi.html",
+        "baglanti": "Yol haritasına git"
       }
     ],
     "tarihler_baslik": "Önemli tarihler",
@@ -60,15 +85,7 @@
         "bloklar": [
           {
             "tur": "p",
-            "metin": "Bu çalışma, NASA Space Apps Challenge'daki \"Build a Junior Astronaut Mission Trainer\" (Genç Astronot Görev Eğitmeni Oluştur) zorluğundan esinleniyor. Resmî metni kopyalamıyoruz; fikrini temel alıyoruz."
-          },
-          {
-            "tur": "p",
             "metin": "Konu şu: Uzun bir uzay görevinde bir habitat; hava, su, enerji ve yiyecek dengesini kurarak nasıl ayakta kalır, mürettebat yeni ortama nasıl uyum sağlar? Biz bu soruya mimarlık gözüyle bakıyoruz: yaşam alanı nasıl planlanır, modüller nasıl bir araya gelir, yerleşim kararları sonucu nasıl etkiler?"
-          },
-          {
-            "tur": "not",
-            "metin": "Zorluğun resmî sayfa bağlantısı: TEYİT BEKLİYOR."
           }
         ]
       },
@@ -279,27 +296,6 @@
         ]
       },
       {
-        "id": "yapilmayacaklar",
-        "baslik": "Bu hafta yapılmayacaklar",
-        "bloklar": [
-          {
-            "tur": "liste",
-            "ogeler": [
-              "Personel ve vardiya ataması",
-              "Kargo roketi paketleme",
-              "Araç simülasyonu (dozer, tarayıcı)",
-              "Onarım mini oyunu",
-              "Elektrik ve boru için ayrı ağlar (tek bağlantı ağı yeterli)",
-              "Unity ve Blender"
-            ]
-          },
-          {
-            "tur": "not",
-            "metin": "Zaman kalırsa sonradan eklenir."
-          }
-        ]
-      },
-      {
         "id": "teslim",
         "baslik": "Ne teslim edilir?",
         "bloklar": [
@@ -405,7 +401,7 @@
       },
       {
         "id": "calisma-duzeni",
-        "baslik": "Çalışma düzeni",
+        "baslik": "Takımda roller (öneri)",
         "bloklar": [
           {
             "tur": "p",

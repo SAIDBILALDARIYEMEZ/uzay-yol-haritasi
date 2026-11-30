@@ -6,7 +6,7 @@ Mimarlık öğrencilerinin bir haftada NASA verisine dayanan, tarayıcıda çal�
 
 - `index.html`, `gorev.html`, `kaynaklar.html`, `yol-haritasi.html` — sayfalar (yalnızca iskelet)
 - `data/site.json` — başlıklar, tarihler, ana sayfa ve görev metinleri
-- `data/phases.json` — yol haritası fazları (`video`, `dosyalar`, `sapma_notu` alanları dahil)
+- `data/phases.json` — yol haritası fazları (`video` ve `dosyalar` alanları dahil)
 - `data/kaynaklar.json` — kaynak listesi
 - `assets/` — CSS, JS ve SVG dokular
 - `kit/` — başlangıç kiti (5 dosya + `baslangic-kiti.zip`); zip'i `sh tools/kit-zip.sh` yeniden üretir

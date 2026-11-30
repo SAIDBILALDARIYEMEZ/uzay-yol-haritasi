@@ -22,7 +22,7 @@
 | **RadLab** | Radyasyon dozu ölçümleri | Doz sınırı ve korunma kuralları | bağlantı teyit bekliyor (OSDR içinde aranabilir) |
 | **Mars Trek** | Gerçek Mars yüzey ve arazi haritaları | Yerleşim alanı ve arazi | https://trek.nasa.gov/mars/ |
 | **Moon Trek** | Gerçek Ay yüzeyi verisi | İniş bölgesi seçimi | https://trek.nasa.gov/moon/ |
-| **CSA** (Kanada Uzay Ajansı) | Space Apps kaynak listesinde yer alıyor | Ek içerik | https://www.asc-csa.gc.ca |
+| **CSA** (Kanada Uzay Ajansı) | Kanada Uzay Ajansı'nın açık veri ve içerikleri | Ek içerik | https://www.asc-csa.gc.ca |
 
 ## Esin kaynağı
 - **NASA Moonbase Alpha**: NASA'nın Ay üssü oyunu, nasıl bir oyun olabileceğini görmek için. https://robotics.nasa.gov/moonbase-alpha-nasa-video-game/

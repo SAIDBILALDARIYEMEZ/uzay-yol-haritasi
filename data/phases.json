@@ -1,28 +1,27 @@
 {
   "baslik": "Yol haritası",
   "giris": "Sekiz faz, sekiz durak. Fazlar gün değil, çalışma aşamasıdır; takım hızına göre bir fazda birkaç saat ya da bir gün geçebilir. Her fazın sonunda: tarayıcıda dene, \"bitti sayılır\" maddelerini kontrol et, sohbetten devir notu al, fazı burada işaretle, yeni sohbet aç.",
+  "anlatim_notu": "Bu fazdaki teknik adımları zamanı geldiğinde Claude Code sana açıklar ve senin adına yapar. Senden beklenen, karar kartlarında seçim yapmaktır.",
   "fazlar": [
     {
       "id": 0,
       "ad": "Kurulum",
       "kisa": "Araçlar hazır",
-      "amac": "Araçlar çalışsın, bir kez bile bozulmasın. Zaten yapıldı: Claude Desktop ve Claude Code kurulumu.",
+      "amac": "Araçlar hazır olsun ve çalıştığı görülsün.",
       "yapilacaklar": [
+        "Claude Desktop'ı ve Claude Code'u kur (Video sekmesinde kurulum videosu var).",
         "Başlangıç kitini indir (Ek dosyalar sekmesinde). Tüm fazların dosyaları tek pakettedir; sonraki fazlarda yeni dosya indirmen gerekmez.",
-        "GitHub hesabı aç (ücretsiz). Tripo hesabı aç, planı al, giriş yapabildiğini doğrula.",
-        "Claude Project oluştur ve 5 kit dosyasını ekle (bkz. 1-DANISMAN-TALIMATI.md).",
-        "Boş bir proje klasörü aç, Claude Code'da seç, 5 dosyayı sürükle. Danışmanın verdiği başlangıç promptunu Claude Code'a ver.",
-        "Eksik programları Claude Code kendisi kurar (Node.js 20+, Git, GitHub CLI; Windows'ta `winget` ile). Python gerekmez. Kurulumdan sonra Claude Desktop'ı kapatıp yeniden aç, Claude Code aynı klasörde devam eder.",
-        "Tripo CLI'yi kur ve test et: `npm i -g tripo-cli`, ardından `tripo login` (anahtarı yalnızca terminale yaz, sohbete asla), `tripo doctor`, `tripo balance`. Kredi miktarını karar günlüğüne not et.",
-        "Vite + three.js ile boş bir sahne aç (küp dönsün yeter).",
-        "Bilgisayar işleri: A/B seçeneği sunulur (Claude Code yapsın mı, ben mi yapayım).",
-        "Sohbete getir: `tripo doctor` ve `tripo balance` çıktısının ekran görüntüsü (anahtar görünmesin)."
+        "Claude'da bir Project aç ve 5 kit dosyasını ekle.",
+        "GitHub ve Tripo hesaplarını aç, Tripo'da planı al.",
+        "Bilgisayarında boş bir proje klasörü aç ve Claude Code'da seç.",
+        "Danışmanın verdiği başlangıç komutunu Claude Code'a ver. Eksik programları ve Tripo'yu o kurar ve test eder; senden yalnızca onay ister.",
+        "Karar kartı: bilgisayardaki işleri Claude Code mu yapsın, sen mi yapacaksın?"
       ],
       "bitti_sayilir": [
         "Boş sahne tarayıcıda açılıyor.",
-        "`tripo doctor` ve `tripo balance` çalışıyor.",
+        "Tripo bağlantısı çalışıyor ve kredi bakiyesi görülüyor.",
         "Kit dosyaları klasörde.",
-        "CLAUDE.md kökte."
+        "CLAUDE.md dosyası proje klasöründe."
       ],
       "video": "",
       "dosyalar": [
@@ -56,8 +55,7 @@
           "url": "./kit/5-CLAUDE.md",
           "not": "Claude Code kuralları (proje kökünde CLAUDE.md olacak)"
         }
-      ],
-      "sapma_notu": ""
+      ]
     },
     {
       "id": 1,
@@ -66,19 +64,18 @@
       "amac": "Görevi ve veriyi anlamak.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 1'e başlıyoruz\" yaz.",
-        "Görevi oku (Görev sayfası ve 2-GOREV-VE-CEKIRDEK.md).",
-        "4-VERI-KAYNAKLARI.md'den en az 3 kaynak seç; her biri için \"simülasyonda neye dönüşür\" notu yaz.",
+        "Görevi oku (Görev sayfası).",
+        "Kaynaklar sayfasından en az 3 kaynak seç; her biri için \"simülasyonda neye dönüşür\" notu yaz.",
         "Karar kartları: bölge (Ay kutbu / Mars ovası / diğer), kısa hikâye, kaynak seçimi."
       ],
       "bitti_sayilir": [
-        "1 sayfalık araştırma özeti yazıldı (Claude Code `kit/` dışında `arastirma.md` dosyasına yazar).",
+        "1 sayfalık araştırma özeti yazıldı.",
         "En az 3 kaynak listelendi.",
         "Bölge seçildi.",
         "Kararlar karar günlüğüne işlendi."
       ],
       "video": "",
-      "dosyalar": [],
-      "sapma_notu": ""
+      "dosyalar": []
     },
     {
       "id": 2,
@@ -92,16 +89,15 @@
         "Karar kartı: bağlanma ve komşuluk tablosu.",
         "Karar kartı: başarı formülü ve kaybetme koşulu.",
         "Karar kartı: tek gösterge paneli taslağı.",
-        "Gerçek veriden gelen kuralı ve takımın uydurduğu oyun kuralını ayrı sütunlarda yaz."
+        "Gerçek veriden gelen kuralları ve takımın belirlediği kuralları ayrı tutun."
       ],
       "bitti_sayilir": [
-        "Kural tablosu (`kurallar.md`) ve ekran taslağı hazır.",
+        "Kural tablosu ve ekran taslağı hazır.",
         "Takım onayladı.",
         "Kararlar günlükte."
       ],
       "video": "",
-      "dosyalar": [],
-      "sapma_notu": ""
+      "dosyalar": []
     },
     {
       "id": 3,
@@ -110,25 +106,21 @@
       "amac": "Kendi tasarladığınız modülleri 3B modele çevirmek.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 3'e başlıyoruz\" yaz.",
-        "Başlangıçta `tripo doctor` ve `tripo balance` komutlarını tekrar çalıştır.",
-        "Her modül için eskiz çiz (kara kalem, boyalı kalem ya da Flow/Gemini görseli olabilir) ve `eskizler/` klasörüne koy.",
-        "Claude Code'a `tripo --help` ile görselden model üretme seçeneği olup olmadığını kontrol ettir. Yoksa eskizi sohbetle metin tarifine çevir.",
-        "Önce deneme: `--dry-run` ile kredi tahmini al, sonra tek modeli üret ve tarayıcıda gör.",
-        "Beğenirsen kalanları üret. Kredi sınırını karar günlüğüne yaz ve Claude Code'a \"bu sınırı aşma\" de.",
-        "Çıktıyı GLB olarak `varliklar/` içine koy. Poligonu yaklaşık 25 bin üçgen civarında tut.",
-        "Her dosyayı `varliklar/KAYITLAR.md` içine yaz: ad, nasıl üretildi, tarih, eskiz.",
-        "Yedek plan: model beklendiği gibi çıkmazsa basit bloklar (küp, silindir) ve en fazla 1–2 Tripo modeli. Hazır kütüphaneden model alırsan lisansını (tercihen CC0) kayda yaz.",
+        "Her modül için bir eskiz çiz (kara kalem, boyalı kalem ya da yapay zekâ görseli olabilir).",
+        "Claude Code eskizleri 3B modele çevirir. Önce tek bir modeli dener ve kaç kredi harcanacağını söyler; sonucu tarayıcıda birlikte görürsünüz.",
+        "Beğenirsen kalan modüller üretilir. Ne kadar kredi harcanabileceğine sen karar verirsin; bu sınır karar günlüğüne yazılır.",
+        "Her modelin nasıl üretildiği bir kayıt dosyasına işlenir.",
+        "Yedek plan: model beklendiği gibi çıkmazsa basit bloklar (küp, silindir) ve yalnızca 1–2 Tripo modeli kullanılır.",
         "Karar kartları: stil (gerçekçi / stilize), modül sayısı (3–5), hangi yapı Tripo'dan, hangisi basit blok.",
-        "Not: Statik modüller için rig ve animasyon gerekmez. Tripo yürünebilir iç mekân üretmez; iç mekân plan ve alan mantığıyla kodda çözülür."
+        "Not: Modüller hareketsizdir, animasyon gerekmez. İç mekân modellenmez; plan ve alan mantığıyla çözülür."
       ],
       "bitti_sayilir": [
-        "Seçilen modüller GLB olarak üretildi ve three.js sahnesinde görünüyor.",
-        "Kayıt dosyası (`varliklar/KAYITLAR.md`) dolu.",
+        "Seçilen modüller 3B olarak sahnede görünüyor.",
+        "Modellerin kaydı tutuldu.",
         "Harcanan kredi not edildi."
       ],
       "video": "",
-      "dosyalar": [],
-      "sapma_notu": ""
+      "dosyalar": []
     },
     {
       "id": 4,
@@ -137,13 +129,12 @@
       "amac": "Simülasyon mantığını kurmak.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 4'e başlıyoruz\" yaz.",
-        "Modül yerleştirme: ızgara, yeşil/kırmızı önizleme.",
-        "Koridorla bağlanma kontrolü.",
-        "Komşuluk ve bölge çarpanları.",
-        "Günlük kaynak dengesi (oksijen, su, yiyecek, güç).",
-        "Zaman ilerlemesi.",
-        "Olaylar: örneğin güneş fırtınası, 4-VERI-KAYNAKLARI.md'deki gerçek bir kayıttan.",
-        "Başarı yüzdesi.",
+        "Modüller bir ızgaraya yerleştirilir; uygun yer yeşil, uygunsuz yer kırmızı görünür.",
+        "Modüller koridorla bağlanmadan çalışmaz.",
+        "Yan yana gelen modüller ve seçilen bölge verimi etkiler.",
+        "Oksijen, su, yiyecek ve güç her gün yeniden hesaplanır; zaman ilerler.",
+        "Gerçek bir kayda dayanan olaylar yaşanır (örneğin güneş fırtınası).",
+        "Başarı yüzdesi her an görünür.",
         "Karar kartları: denge sayıları, olay sıklığı."
       ],
       "bitti_sayilir": [
@@ -152,8 +143,7 @@
         "Seçilen sürede kazanma / kaybetme durumu var."
       ],
       "video": "",
-      "dosyalar": [],
-      "sapma_notu": ""
+      "dosyalar": []
     },
     {
       "id": 5,
@@ -162,20 +152,19 @@
       "amac": "Tek ekranda okunabilir gösterge paneli.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 5'e başlıyoruz\" yaz.",
-        "En fazla 6 gösterge; her birinde bar, sayı ve akış.",
-        "Kritik seviyede kırmızı yanıp sönme.",
-        "Modül üstünde verim yüzdesi ve uyarı ikonu.",
+        "Karar kartı: hangi göstergeler ekranda olacak (en fazla 6; her biri çubuk, sayı ve akışla).",
+        "Kritik seviyeye düşen değer kırmızı yanıp söner.",
+        "Modül üstünde verim yüzdesi ve uyarı işareti görünür.",
         "Başarı yüzdesi sürekli görünür.",
-        "Harita yalnızca işe yarıyorsa.",
-        "Kütüphane / bilgi bölümünde kaynaklı bilgi.",
-        "Karar kartları: gösterge seçimi, uyarı dili, renkler."
+        "Harita yalnızca işe yarıyorsa eklenir.",
+        "Bilgi bölümünde kaynağı belirtilmiş bilgiler yer alır.",
+        "Karar kartları: uyarı dili, renkler."
       ],
       "bitti_sayilir": [
         "Açıklama olmadan yeni biri durumu okuyabiliyor."
       ],
       "video": "",
-      "dosyalar": [],
-      "sapma_notu": ""
+      "dosyalar": []
     },
     {
       "id": 6,
@@ -185,18 +174,16 @@
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 6'ya başlıyoruz\" yaz.",
         "Takım dışından 2 kişiye denet.",
-        "Hataları listele.",
-        "Dengeyi ayarla.",
+        "Bulunan hataları ve denge sorunlarını listele; Claude Code düzeltir.",
         "Telefonda ve bilgisayarda dene.",
-        "Donma var mı bak."
+        "Donma ya da yavaşlama var mı bak."
       ],
       "bitti_sayilir": [
         "Test notları yazıldı.",
         "Belirlenen hatalar giderildi."
       ],
       "video": "",
-      "dosyalar": [],
-      "sapma_notu": ""
+      "dosyalar": []
     },
     {
       "id": 7,
@@ -205,7 +192,7 @@
       "amac": "Paylaşmak.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 7'ye başlıyoruz\" yaz.",
-        "GitHub Pages'e yayınla: Claude Code `gh` ile yapar; giriş için `gh auth login`. Push ve yayın için her seferinde onay istenir.",
+        "Simülasyon herkesin açabileceği bir bağlantıyla yayınlanır. Bunu Claude Code yapar; yayından önce her seferinde senden onay ister.",
         "Kısa sunum hazırla: problem, veri, kurallar, ekran görüntüleri, öğrenilenler.",
         "Karar günlüğünü ve kaynak kayıtlarını ekle."
       ],
@@ -214,8 +201,7 @@
         "Sunum hazır."
       ],
       "video": "",
-      "dosyalar": [],
-      "sapma_notu": ""
+      "dosyalar": []
     }
   ]
 }

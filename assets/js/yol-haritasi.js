@@ -87,9 +87,9 @@
   var SEKMELER = [
     { id: 'anlatim', ad: 'Anlatım' },
     { id: 'video', ad: 'Video' },
-    { id: 'dosyalar', ad: 'Ek dosyalar' },
-    { id: 'sapma', ad: 'Sapma notu' }
+    { id: 'dosyalar', ad: 'Ek dosyalar' }
   ];
+  var anlatimNotu = '';
 
   function liste(ogeler, sinif) {
     return '<ul class="' + sinif + '">' + (ogeler || []).map(function (o) { return '<li>' + Y.fmt(o) + '</li>'; }).join('') + '</ul>';
@@ -97,7 +97,8 @@
 
   function panelIcerik(f, sekme) {
     if (sekme === 'anlatim') {
-      return '<h3 class="kucuk-baslik">Amaç</h3><p>' + Y.fmt(f.amac) + '</p>' +
+      return (anlatimNotu ? '<p class="kutu kutu-not">' + Y.fmt(anlatimNotu) + '</p>' : '') +
+        '<h3 class="kucuk-baslik">Amaç</h3><p>' + Y.fmt(f.amac) + '</p>' +
         '<h3 class="kucuk-baslik">Yapılacaklar</h3>' + liste(f.yapilacaklar, 'liste') +
         '<h3 class="kucuk-baslik">Bitti sayılır</h3>' + liste(f.bitti_sayilir, 'kontrol');
     }
@@ -126,11 +127,6 @@
           }).join('') + '</ul>';
       }
       return h;
-    }
-    if (sekme === 'sapma') {
-      var s = (f.sapma_notu || '').trim();
-      return '<p class="soluk">Bu fazı plandan farklı yaptıysan burada anlatılır: “Bu fazı ben şöyle yaptım.”</p>' +
-        (s ? '<p>' + Y.fmt(s) + '</p>' : '<p class="bos">Yok.</p>');
     }
     return '';
   }
@@ -233,6 +229,7 @@
   /* ---------- kurulum ---------- */
   function ciz(d) {
     fazlar = (d.fazlar || []).slice();
+    anlatimNotu = d.anlatim_notu || '';
     yukle();
     var h = '<header class="sayfa-bas"><p class="etiket">Yol haritası</p><h1>' + Y.fmt(d.baslik) + '</h1><p class="giris">' + Y.fmt(d.giris) + '</p></header>';
     h += '<div class="ilerleme-kap">' +

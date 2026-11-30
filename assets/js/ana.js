@@ -23,6 +23,16 @@
     });
     h += '</ol></section>';
 
+    if ((a.rehber || []).length) {
+      h += '<section aria-labelledby="rehber-baslik"><h2 id="rehber-baslik" class="bolum-baslik">' + Y.fmt(a.rehber_baslik) + '</h2>';
+      h += '<ul class="kartlar rehber">';
+      a.rehber.forEach(function (r) {
+        h += '<li class="kart kraterli"><h3>' + Y.fmt(r.baslik) + '</h3><p>' + Y.fmt(r.metin) + '</p>' +
+          Y.baglanti(r.href, r.baglanti || r.baslik, 'kart-baglanti') + '</li>';
+      });
+      h += '</ul></section>';
+    }
+
     h += '<section aria-labelledby="tarih-baslik"><h2 id="tarih-baslik" class="bolum-baslik">' + Y.fmt(a.tarihler_baslik) + '</h2>';
     h += '<ol class="tarihler">';
     (d.tarihler || []).forEach(function (t) {
