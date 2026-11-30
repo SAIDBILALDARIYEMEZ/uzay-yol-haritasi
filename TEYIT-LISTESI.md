@@ -16,3 +16,4 @@ Sitede "TEYİT BEKLİYOR" olarak işaretli bilgiler. Teyit edilince ilgili JSON 
 
 - Tripo komutları (`npm i -g tripo-cli`, `tripo login/doctor/balance`, `--dry-run`) sürüme göre değişebilir. Kit kuralı: `tripo --help` çıktısıyla çelişirse yardım çıktısı geçerlidir.
 - Fazların `video` alanları boş; pop-up'ta "Video yakında" görünür.
+- Başlangıç kiti yalnızca Faz 0'da indirilir (`kit/baslangic-kiti.zip`). Kit dosyaları değişirse `sh tools/kit-zip.sh` çalıştırılmalı; yoksa zip eski kalır.

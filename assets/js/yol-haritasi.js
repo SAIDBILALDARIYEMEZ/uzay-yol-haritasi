@@ -111,11 +111,21 @@
     }
     if (sekme === 'dosyalar') {
       var d = (f.dosyalar || []).filter(function (x) { return x && Y.guvenliUrl(x.url); });
-      if (!d.length) return '<p class="bos">Bu faz için ek dosya yok.</p>';
-      return '<p>Bu fazla ilgili başlangıç kiti dosyaları:</p><ul class="indirmeler">' + d.map(function (x) {
-        return '<li>' + Y.baglanti(x.url, x.ad || x.url, 'indir', x.indir !== false) +
-          (x.not ? ' <span class="kime">' + Y.fmt(x.not) + '</span>' : '') + '</li>';
-      }).join('') + '</ul>';
+      if (!d.length) return '<p class="bos">Bu faz için ek dosya yok. Başlangıç kiti Faz 0\'dadır.</p>';
+      var anaDosyalar = d.filter(function (x) { return x.ana; });
+      var digerleri = d.filter(function (x) { return !x.ana; });
+      var h = anaDosyalar.map(function (x) {
+        return '<p class="ana-indir">' + Y.baglanti(x.url, x.ad || x.url, 'dugme dugme-ana', x.indir !== false) +
+          (x.not ? '<span class="kime">' + Y.fmt(x.not) + '</span>' : '') + '</p>';
+      }).join('');
+      if (digerleri.length) {
+        h += (anaDosyalar.length ? '<p class="soluk">Ya da dosyaları tek tek indir:</p>' : '') +
+          '<ul class="indirmeler">' + digerleri.map(function (x) {
+            return '<li>' + Y.baglanti(x.url, x.ad || x.url, 'indir', x.indir !== false) +
+              (x.not ? ' <span class="kime">' + Y.fmt(x.not) + '</span>' : '') + '</li>';
+          }).join('') + '</ul>';
+      }
+      return h;
     }
     if (sekme === 'sapma') {
       var s = (f.sapma_notu || '').trim();

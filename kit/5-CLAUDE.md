@@ -32,6 +32,20 @@ Klasör açma, dosya taşıma, kurulum, model ve eskiz yerleştirme gibi işleri
 elle yapmasını isteme. Yalnızca kullanıcı "kendim yapmak istiyorum" derse adım adım tarif et.
 Komutlar için onay istenir, bu normaldir. **Dosya silmeden önce sor.**
 
+## Kurulum (Faz 0): eksik programları sen kur
+Kullanıcı sıfırdan başlıyor. İlk oturumda gerekli programları **kendin kontrol et ve eksikleri kur**;
+kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
+
+1. Kontrol et: `node -v` (20 veya üstü), `npm -v`, `git --version`, `gh --version` (GitHub CLI, Faz 7 için).
+2. Eksik olanı kur. Önce kullanıcıya "şu programı kuruyorum, çünkü …" diye bir cümle söyle:
+   - **Windows:** `winget install OpenJS.NodeJS.LTS`, `winget install Git.Git`, `winget install GitHub.cli`.
+     `winget` yoksa ya da hata verirse kullanıcıya resmî indirme sayfasını (nodejs.org, git-scm.com, cli.github.com) ve tıklanacak adımları anlat.
+   - **macOS:** Homebrew varsa `brew install node git gh`; yoksa resmî indirme sayfalarını anlat.
+3. Kurulumdan sonra **PATH yenilenmesi için Claude Desktop'ı tamamen kapatıp yeniden açmasını söyle** (özellikle Windows'ta). Yeniden açılınca aynı klasörü seçip "kuruluma devam" demesi yeterli.
+4. Her kurulumdan sonra sürümü yazdırıp çalıştığını doğrula; sonucu kullanıcıya kısa bir listeyle özetle.
+5. `npm i -g tripo-cli` ve `tripo doctor` Faz 0'ın parçasıdır (bkz. kit/3-FAZLAR.md). `tripo login` anahtarını kullanıcı **kendi** yazar; sen görmezsin.
+6. Kurulum hatasında dur, hata mesajını sade Türkçe açıkla, bir çözüm öner. Aynı komutu körlemesine tekrar deneme.
+
 ## Kurallar
 1. **Basit tut.** Bir dosya uzunsa böl (hedef 200–300 satır, en çok 500).
 2. **Simülasyon mantığı ekrandan ayrıdır.** `src/sim/` three.js ve DOM bilmez; girdi durum + işlem, çıktı yeni durumdur. Böylece test edilebilir.

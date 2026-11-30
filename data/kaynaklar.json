@@ -106,38 +106,42 @@
           "dosyalar": [
             {
               "ad": "1-DANISMAN-TALIMATI.md",
-              "kime": "Claude sohbeti (danışman)",
+              "kime": "Claude sohbetinin rolü, Project kurulumu, ilk Claude Code promptu",
               "url": "./kit/1-DANISMAN-TALIMATI.md"
             },
             {
               "ad": "2-GOREV-VE-CEKIRDEK.md",
-              "kime": "Sohbet ve Claude Code",
+              "kime": "Görev ve 5 kural çekirdek",
               "url": "./kit/2-GOREV-VE-CEKIRDEK.md"
             },
             {
               "ad": "3-FAZLAR.md",
-              "kime": "Herkes",
+              "kime": "Sekiz faz",
               "url": "./kit/3-FAZLAR.md"
             },
             {
               "ad": "4-VERI-KAYNAKLARI.md",
-              "kime": "Claude Code ve veri araştırmacısı",
+              "kime": "NASA veri kaynakları ve veri dürüstlüğü",
               "url": "./kit/4-VERI-KAYNAKLARI.md"
             },
             {
               "ad": "5-CLAUDE.md",
-              "kime": "Claude Code (kökte CLAUDE.md olur)",
+              "kime": "Claude Code kuralları (proje kökünde CLAUDE.md olacak)",
               "url": "./kit/5-CLAUDE.md"
             }
           ],
           "adimlar": [
-            "5 dosyayı indir.",
+            "Kiti indir (.zip) ve aç; ya da 5 dosyayı tek tek indir.",
             "Claude'da yeni bir Project aç, dosyaları projeye ekle.",
             "Boş proje klasörünü Claude Code'da seç, dosyaları klasöre sürükle.",
             "Danışmanın (Claude sohbeti) verdiği ilk promptu Claude Code'a ver."
           ],
           "url": "./kit/README.md",
-          "url_metni": "Kit hakkında (README)"
+          "url_metni": "Kit hakkında (README)",
+          "ana_dosya": {
+            "ad": "Başlangıç kitini indir (hepsi, .zip)",
+            "url": "./kit/baslangic-kiti.zip"
+          }
         }
       ]
     }

@@ -19,7 +19,7 @@ Tripo komutları sürüme göre değişebilir. Kitteki komutla `tripo --help` ç
 1. GitHub hesabı aç (ücretsiz). Tripo hesabı aç, planı al, giriş yapabildiğini doğrula.
 2. Claude **Project** oluştur ve 5 kit dosyasını ekle (bkz. 1-DANISMAN-TALIMATI.md).
 3. Boş bir proje klasörü aç, Code'da seç, 5 dosyayı sürükle. Danışmanın verdiği başlangıç promptunu Code'a ver.
-4. Node.js 20+ olduğunu doğrula.
+4. **Eksik programları Claude Code kendisi kurar** (Node.js 20+, Git, GitHub CLI; Windows'ta `winget` ile). Python gerekmez. Kurulumdan sonra Claude Desktop'ı kapatıp yeniden aç, Code aynı klasörde devam eder.
 5. **Tripo CLI'yi kur** ve test et: `npm i -g tripo-cli`, ardından `tripo login` (anahtarı **yalnızca terminale** yaz, sohbete asla), `tripo doctor`, `tripo balance`. Kredi miktarını karar günlüğüne not et.
 6. Vite + three.js ile boş bir sahne aç (küp dönsün yeter).
 **Bilgisayar işleri:** A/B seçeneği sunulur (Claude Code yapsın mı, ben mi yapayım).

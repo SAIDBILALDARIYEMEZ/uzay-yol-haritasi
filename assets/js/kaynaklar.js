@@ -8,8 +8,11 @@
     var bag = k.url
       ? Y.baglanti(k.url, k.url_metni || 'Kaynağı aç', 'kart-baglanti')
       : '<p class="kart-baglanti yok">' + Y.fmt(k.url_notu || 'Bağlantı yok') + '</p>';
+    var anaDosya = k.ana_dosya
+      ? '<p class="ana-indir">' + Y.baglanti(k.ana_dosya.url, k.ana_dosya.ad, 'dugme dugme-ana', true) + '</p>'
+      : '';
     var dosyalar = (k.dosyalar || []).length
-      ? '<p class="etiket">İndir</p><ul class="indirmeler">' + k.dosyalar.map(function (f) {
+      ? '<p class="etiket">Tek tek indir</p><ul class="indirmeler">' + k.dosyalar.map(function (f) {
           return '<li>' + Y.baglanti(f.url, f.ad, 'indir', true) +
             (f.kime ? ' <span class="kime">' + Y.fmt(f.kime) + '</span>' : '') + '</li>';
         }).join('') + '</ul>'
@@ -23,7 +26,7 @@
       '<p>' + Y.fmt(k.ne_ise_yarar) + '</p>' +
       '<p class="oyunda"><span class="etiket">Simülasyonda</span> ' + Y.fmt(k.oyunda) + '</p>' +
       (k.not ? '<p class="kutu kutu-not">' + Y.fmt(k.not) + '</p>' : '') +
-      (dosyalar || adimlar ? '<div class="kit-ic">' + (dosyalar ? '<div>' + dosyalar + '</div>' : '') + (adimlar ? '<div>' + adimlar + '</div>' : '') + '</div>' : '') +
+      anaDosya + (dosyalar || adimlar ? '<div class="kit-ic">' + (dosyalar ? '<div>' + dosyalar + '</div>' : '') + (adimlar ? '<div>' + adimlar + '</div>' : '') + '</div>' : '') +
       bag + '</li>';
   }
 

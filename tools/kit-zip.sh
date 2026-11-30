@@ -1,0 +1,15 @@
+#!/bin/sh
+# Başlangıç kitini tek pakete çevirir: kit/baslangic-kiti.zip
+# kit/ içindeki .md dosyaları değişince çalıştır:  sh tools/kit-zip.sh
+# Zip içinde yalnızca beş kit dosyası bulunur (klasör yok).
+set -eu
+cd "$(dirname "$0")/../kit"
+DOSYALAR="1-DANISMAN-TALIMATI.md 2-GOREV-VE-CEKIRDEK.md 3-FAZLAR.md 4-VERI-KAYNAKLARI.md 5-CLAUDE.md"
+for f in $DOSYALAR; do
+  [ -f "$f" ] || { echo "Eksik dosya: kit/$f" >&2; exit 1; }
+done
+rm -f baslangic-kiti.zip
+# -X: ek dosya özniteliklerini koyma, -j: klasör yolu olmadan
+zip -X -j -q baslangic-kiti.zip $DOSYALAR
+echo "Hazır: kit/baslangic-kiti.zip"
+unzip -l baslangic-kiti.zip

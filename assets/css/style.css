@@ -340,6 +340,10 @@ tbody th { font-weight: 650; }
 .indirmeler li:first-child { border-top: 0; }
 .indir { font-family: var(--mono); font-size: .9rem; font-weight: 650; overflow-wrap: anywhere; }
 .indir::before { content: "↓ "; }
+.ana-indir { margin: .25rem 0 1.25rem; }
+.ana-indir .dugme { max-width: 100%; text-align: center; }
+.ana-indir .dugme::before { content: "↓"; font-family: var(--mono); }
+.ana-indir .kime { margin-top: .4rem; }
 .kime { display: block; font-size: .85rem; color: var(--regolit); }
 
 /* ---------- Yol haritası ---------- */

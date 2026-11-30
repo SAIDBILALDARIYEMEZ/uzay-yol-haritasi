@@ -6,27 +6,56 @@
       "id": 0,
       "ad": "Kurulum",
       "kisa": "Araçlar hazır",
-      "amac": "Araçlar çalışsın ve bir kez bile bozulmasın. Ön koşul: Claude Desktop ve Claude Code kurulu.",
+      "amac": "Araçlar çalışsın, bir kez bile bozulmasın. Zaten yapıldı: Claude Desktop ve Claude Code kurulumu.",
       "yapilacaklar": [
+        "Başlangıç kitini indir (Ek dosyalar sekmesinde). Tüm fazların dosyaları tek pakettedir; sonraki fazlarda yeni dosya indirmen gerekmez.",
         "GitHub hesabı aç (ücretsiz). Tripo hesabı aç, planı al, giriş yapabildiğini doğrula.",
-        "Claude'da bir Project oluştur ve 5 kit dosyasını projeye ekle (bkz. 1-DANISMAN-TALIMATI.md).",
-        "Boş bir proje klasörü aç, Claude Code'da seç, 5 kit dosyasını klasöre sürükle. Danışmanın verdiği başlangıç promptunu Claude Code'a ver.",
-        "Node.js 20 ya da daha yeni olduğunu doğrula.",
+        "Claude Project oluştur ve 5 kit dosyasını ekle (bkz. 1-DANISMAN-TALIMATI.md).",
+        "Boş bir proje klasörü aç, Claude Code'da seç, 5 dosyayı sürükle. Danışmanın verdiği başlangıç promptunu Claude Code'a ver.",
+        "Eksik programları Claude Code kendisi kurar (Node.js 20+, Git, GitHub CLI; Windows'ta `winget` ile). Python gerekmez. Kurulumdan sonra Claude Desktop'ı kapatıp yeniden aç, Claude Code aynı klasörde devam eder.",
         "Tripo CLI'yi kur ve test et: `npm i -g tripo-cli`, ardından `tripo login` (anahtarı yalnızca terminale yaz, sohbete asla), `tripo doctor`, `tripo balance`. Kredi miktarını karar günlüğüne not et.",
-        "Vite + three.js ile boş bir sahne aç (dönen bir küp yeter).",
-        "Bilgisayar işlerinde (klasör, kurulum) danışman A/B seçeneği sunar: Claude Code mu yapsın, sen mi?",
+        "Vite + three.js ile boş bir sahne aç (küp dönsün yeter).",
+        "Bilgisayar işleri: A/B seçeneği sunulur (Claude Code yapsın mı, ben mi yapayım).",
         "Sohbete getir: `tripo doctor` ve `tripo balance` çıktısının ekran görüntüsü (anahtar görünmesin)."
       ],
       "bitti_sayilir": [
         "Boş sahne tarayıcıda açılıyor.",
         "`tripo doctor` ve `tripo balance` çalışıyor.",
-        "Kit dosyaları proje klasöründe.",
-        "CLAUDE.md proje kökünde."
+        "Kit dosyaları klasörde.",
+        "CLAUDE.md kökte."
       ],
       "video": "",
       "dosyalar": [
-        { "ad": "1-DANISMAN-TALIMATI.md", "url": "./kit/1-DANISMAN-TALIMATI.md", "not": "Project kurulumu ve ilk Claude Code promptu" },
-        { "ad": "5-CLAUDE.md", "url": "./kit/5-CLAUDE.md", "not": "Kökte CLAUDE.md olacak dosya" }
+        {
+          "ad": "Başlangıç kitini indir (hepsi, .zip)",
+          "url": "./kit/baslangic-kiti.zip",
+          "ana": true
+        },
+        {
+          "ad": "1-DANISMAN-TALIMATI.md",
+          "url": "./kit/1-DANISMAN-TALIMATI.md",
+          "not": "Claude sohbetinin rolü, Project kurulumu, ilk Claude Code promptu"
+        },
+        {
+          "ad": "2-GOREV-VE-CEKIRDEK.md",
+          "url": "./kit/2-GOREV-VE-CEKIRDEK.md",
+          "not": "Görev ve 5 kural çekirdek"
+        },
+        {
+          "ad": "3-FAZLAR.md",
+          "url": "./kit/3-FAZLAR.md",
+          "not": "Sekiz faz"
+        },
+        {
+          "ad": "4-VERI-KAYNAKLARI.md",
+          "url": "./kit/4-VERI-KAYNAKLARI.md",
+          "not": "NASA veri kaynakları ve veri dürüstlüğü"
+        },
+        {
+          "ad": "5-CLAUDE.md",
+          "url": "./kit/5-CLAUDE.md",
+          "not": "Claude Code kuralları (proje kökünde CLAUDE.md olacak)"
+        }
       ],
       "sapma_notu": ""
     },
@@ -36,6 +65,7 @@
       "kisa": "Görevi ve veriyi anla",
       "amac": "Görevi ve veriyi anlamak.",
       "yapilacaklar": [
+        "Kit zaten Claude Project'inde; yeni sohbette \"Faz 1'e başlıyoruz\" yaz.",
         "Görevi oku (Görev sayfası ve 2-GOREV-VE-CEKIRDEK.md).",
         "4-VERI-KAYNAKLARI.md'den en az 3 kaynak seç; her biri için \"simülasyonda neye dönüşür\" notu yaz.",
         "Karar kartları: bölge (Ay kutbu / Mars ovası / diğer), kısa hikâye, kaynak seçimi."
@@ -47,10 +77,7 @@
         "Kararlar karar günlüğüne işlendi."
       ],
       "video": "",
-      "dosyalar": [
-        { "ad": "2-GOREV-VE-CEKIRDEK.md", "url": "./kit/2-GOREV-VE-CEKIRDEK.md", "not": "Görev ve bölge kartları" },
-        { "ad": "4-VERI-KAYNAKLARI.md", "url": "./kit/4-VERI-KAYNAKLARI.md", "not": "Veri kaynakları ve dürüstlük kuralı" }
-      ],
+      "dosyalar": [],
       "sapma_notu": ""
     },
     {
@@ -59,6 +86,7 @@
       "kisa": "Kurallar ve yerleşim",
       "amac": "Kuralları ve yerleşimi çizmek.",
       "yapilacaklar": [
+        "Kit zaten Claude Project'inde; yeni sohbette \"Faz 2'ye başlıyoruz\" yaz.",
         "Karar kartı: simülasyon süresi (7 / 10 / 14 gün; öneri 10).",
         "Karar kartı: modül listesi (6–8 modül: habitat, enerji, su, sera, laboratuvar, koridor, depo…).",
         "Karar kartı: bağlanma ve komşuluk tablosu.",
@@ -72,10 +100,7 @@
         "Kararlar günlükte."
       ],
       "video": "",
-      "dosyalar": [
-        { "ad": "2-GOREV-VE-CEKIRDEK.md", "url": "./kit/2-GOREV-VE-CEKIRDEK.md", "not": "5 kural çekirdek ve başlangıç değerleri" },
-        { "ad": "3-FAZLAR.md", "url": "./kit/3-FAZLAR.md", "not": "Faz 2 karar kartları" }
-      ],
+      "dosyalar": [],
       "sapma_notu": ""
     },
     {
@@ -84,6 +109,7 @@
       "kisa": "3B modüller",
       "amac": "Kendi tasarladığınız modülleri 3B modele çevirmek.",
       "yapilacaklar": [
+        "Kit zaten Claude Project'inde; yeni sohbette \"Faz 3'e başlıyoruz\" yaz.",
         "Başlangıçta `tripo doctor` ve `tripo balance` komutlarını tekrar çalıştır.",
         "Her modül için eskiz çiz (kara kalem, boyalı kalem ya da Flow/Gemini görseli olabilir) ve `eskizler/` klasörüne koy.",
         "Claude Code'a `tripo --help` ile görselden model üretme seçeneği olup olmadığını kontrol ettir. Yoksa eskizi sohbetle metin tarifine çevir.",
@@ -101,10 +127,7 @@
         "Harcanan kredi not edildi."
       ],
       "video": "",
-      "dosyalar": [
-        { "ad": "3-FAZLAR.md", "url": "./kit/3-FAZLAR.md", "not": "Tripo adımları ve yedek plan" },
-        { "ad": "5-CLAUDE.md", "url": "./kit/5-CLAUDE.md", "not": "Kredi koruması ve performans kuralları" }
-      ],
+      "dosyalar": [],
       "sapma_notu": ""
     },
     {
@@ -113,6 +136,7 @@
       "kisa": "Simülasyon mantığı",
       "amac": "Simülasyon mantığını kurmak.",
       "yapilacaklar": [
+        "Kit zaten Claude Project'inde; yeni sohbette \"Faz 4'e başlıyoruz\" yaz.",
         "Modül yerleştirme: ızgara, yeşil/kırmızı önizleme.",
         "Koridorla bağlanma kontrolü.",
         "Komşuluk ve bölge çarpanları.",
@@ -128,10 +152,7 @@
         "Seçilen sürede kazanma / kaybetme durumu var."
       ],
       "video": "",
-      "dosyalar": [
-        { "ad": "2-GOREV-VE-CEKIRDEK.md", "url": "./kit/2-GOREV-VE-CEKIRDEK.md", "not": "Kurallar ve başarı formülü" },
-        { "ad": "4-VERI-KAYNAKLARI.md", "url": "./kit/4-VERI-KAYNAKLARI.md", "not": "Olaylar için gerçek kayıtlar" }
-      ],
+      "dosyalar": [],
       "sapma_notu": ""
     },
     {
@@ -140,6 +161,7 @@
       "kisa": "Tek ekran gösterge",
       "amac": "Tek ekranda okunabilir gösterge paneli.",
       "yapilacaklar": [
+        "Kit zaten Claude Project'inde; yeni sohbette \"Faz 5'e başlıyoruz\" yaz.",
         "En fazla 6 gösterge; her birinde bar, sayı ve akış.",
         "Kritik seviyede kırmızı yanıp sönme.",
         "Modül üstünde verim yüzdesi ve uyarı ikonu.",
@@ -152,9 +174,7 @@
         "Açıklama olmadan yeni biri durumu okuyabiliyor."
       ],
       "video": "",
-      "dosyalar": [
-        { "ad": "2-GOREV-VE-CEKIRDEK.md", "url": "./kit/2-GOREV-VE-CEKIRDEK.md", "not": "Tasarım ilkeleri" }
-      ],
+      "dosyalar": [],
       "sapma_notu": ""
     },
     {
@@ -163,6 +183,7 @@
       "kisa": "Hatasız ve anlaşılır",
       "amac": "Hatasız ve anlaşılır bir uygulama.",
       "yapilacaklar": [
+        "Kit zaten Claude Project'inde; yeni sohbette \"Faz 6'ya başlıyoruz\" yaz.",
         "Takım dışından 2 kişiye denet.",
         "Hataları listele.",
         "Dengeyi ayarla.",
@@ -174,9 +195,7 @@
         "Belirlenen hatalar giderildi."
       ],
       "video": "",
-      "dosyalar": [
-        { "ad": "3-FAZLAR.md", "url": "./kit/3-FAZLAR.md", "not": "Faz 6 maddeleri" }
-      ],
+      "dosyalar": [],
       "sapma_notu": ""
     },
     {
@@ -185,6 +204,7 @@
       "kisa": "Paylaş",
       "amac": "Paylaşmak.",
       "yapilacaklar": [
+        "Kit zaten Claude Project'inde; yeni sohbette \"Faz 7'ye başlıyoruz\" yaz.",
         "GitHub Pages'e yayınla: Claude Code `gh` ile yapar; giriş için `gh auth login`. Push ve yayın için her seferinde onay istenir.",
         "Kısa sunum hazırla: problem, veri, kurallar, ekran görüntüleri, öğrenilenler.",
         "Karar günlüğünü ve kaynak kayıtlarını ekle."
@@ -194,10 +214,7 @@
         "Sunum hazır."
       ],
       "video": "",
-      "dosyalar": [
-        { "ad": "3-FAZLAR.md", "url": "./kit/3-FAZLAR.md", "not": "Faz 7 maddeleri" },
-        { "ad": "1-DANISMAN-TALIMATI.md", "url": "./kit/1-DANISMAN-TALIMATI.md", "not": "Devir notu ve karar günlüğü şablonları" }
-      ],
+      "dosyalar": [],
       "sapma_notu": ""
     }
   ]

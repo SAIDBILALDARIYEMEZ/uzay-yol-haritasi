@@ -9,7 +9,8 @@ Mimarlık öğrencilerinin bir haftada NASA verisine dayanan, tarayıcıda çal�
 - `data/phases.json` — yol haritası fazları (`video`, `dosyalar`, `sapma_notu` alanları dahil)
 - `data/kaynaklar.json` — kaynak listesi
 - `assets/` — CSS, JS ve SVG dokular
-- `docs/`, `kit/` — ileride eklenecek belgeler ve başlangıç kiti
+- `kit/` — başlangıç kiti (5 dosya + `baslangic-kiti.zip`); zip'i `sh tools/kit-zip.sh` yeniden üretir
+- `docs/` — ileride eklenecek belgeler
 - `TEYIT-LISTESI.md` — teyit bekleyen bilgiler
 
 İçeriği değiştirmek için yalnızca `data/*.json` dosyalarını düzenle. Metin içinde `` `kod` `` yazımı kod olarak, `TEYİT BEKLİYOR` ise işaretli etiket olarak gösterilir.

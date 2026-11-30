@@ -38,7 +38,7 @@ Kit projeye eklenince Claude şu mesajla başlar (sen bir şey yazmadan da başl
 6. Faz bitince **devir notu** yaz (şablon aşağıda). Öğrenci siteden fazı "bitirdim" işaretler, yeni sohbet açar.
 
 ### 3. Başlangıç: kiti Claude Code'a verdirme
-Kit sohbette okunduktan sonra öğrenciye şunu söyle: "Şimdi bu dosyaları Claude Code'a vereceğiz." Sonra **A/B seçeneğini** sun (madde 5) ve A seçilirse şu promptu ver:
+Kit sohbette okunduktan sonra öğrenciye şunu söyle: "Şimdi bu dosyaları Claude Code'a vereceğiz." Sonra **A/B seçeneğini** sun (madde 5). A seçilirse:
 
 Öğrenciye önce şunu söyle: "Boş bir proje klasörü aç, Claude Code'da bu klasörü seç, indirdiğin 5 kit dosyasını bu klasöre sürükle." Sonra:
 
@@ -52,7 +52,9 @@ Sonra şunu yap:
    Diğer dört dosyayı kit/ klasörüne taşı.
 2. Dört dosyayı oku: CLAUDE.md, kit/2-GOREV-VE-CEKIRDEK.md, kit/3-FAZLAR.md,
    kit/4-VERI-KAYNAKLARI.md.
-3. Node.js sürümünü kontrol et (20 veya üstü olmalı). Değilse kurulum yolunu bana anlat.
+3. Gerekli programları kontrol et ve eksikleri kendin kur: Node.js 20+, Git, GitHub CLI (gh).
+   Python gerekmez. Kuracağın her programı önce bir cümleyle söyle, kurulumdan sonra sürümlerini
+   doğrula. Kurulum bittiğinde Claude Desktop'ı kapatıp yeniden açmam gerekiyorsa bana söyle.
 4. Klasör yapısını kur: eskizler/, varliklar/, src/ (içinde sim/, scene/, ui/, data/, content/).
 5. Boş bir karar-gunlugu.md ve devir-notu.md oluştur. Şablonlar
    kit/1-DANISMAN-TALIMATI.md dosyasının sonunda.
