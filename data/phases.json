@@ -1,175 +1,203 @@
 {
   "baslik": "Yol haritası",
-  "giris": "Sekiz faz, sekiz durak. Bir durağa dokun; fazın amacını, yapılacakları ve ne zaman bitmiş sayılacağını gör. Bitirince işaretle, bayrağın dikilsin.",
+  "giris": "Sekiz faz, sekiz durak. Fazlar gün değil, çalışma aşamasıdır; takım hızına göre bir fazda birkaç saat ya da bir gün geçebilir. Her fazın sonunda: tarayıcıda dene, \"bitti sayılır\" maddelerini kontrol et, sohbetten devir notu al, fazı burada işaretle, yeni sohbet aç.",
   "fazlar": [
     {
       "id": 0,
       "ad": "Kurulum",
       "kisa": "Araçlar hazır",
-      "amac": "Kullanacağın araçlar çalışır hâle gelsin; ilk boş sahne tarayıcıda açılsın.",
+      "amac": "Araçlar çalışsın ve bir kez bile bozulmasın. Ön koşul: Claude Desktop ve Claude Code kurulu.",
       "yapilacaklar": [
-        "Claude hesabını aç ve Claude Code'u kur.",
-        "Proje için tek bir klasör oluştur; takımın bütün dosyaları burada dursun.",
-        "Node 20 ya da daha yeni bir sürümün kurulu olduğunu kontrol et (`node -v`).",
-        "Tripo CLI'yi kur: `npm i -g tripo-cli`",
-        "Tripo'ya giriş yap: `tripo login`",
-        "Kurulumu denetle: `tripo doctor`",
-        "Kredini kontrol et: `tripo balance`",
-        "Boş bir three.js sayfası hazırla ve tarayıcıda aç."
+        "GitHub hesabı aç (ücretsiz). Tripo hesabı aç, planı al, giriş yapabildiğini doğrula.",
+        "Claude'da bir Project oluştur ve 5 kit dosyasını projeye ekle (bkz. 1-DANISMAN-TALIMATI.md).",
+        "Boş bir proje klasörü aç, Claude Code'da seç, 5 kit dosyasını klasöre sürükle. Danışmanın verdiği başlangıç promptunu Claude Code'a ver.",
+        "Node.js 20 ya da daha yeni olduğunu doğrula.",
+        "Tripo CLI'yi kur ve test et: `npm i -g tripo-cli`, ardından `tripo login` (anahtarı yalnızca terminale yaz, sohbete asla), `tripo doctor`, `tripo balance`. Kredi miktarını karar günlüğüne not et.",
+        "Vite + three.js ile boş bir sahne aç (dönen bir küp yeter).",
+        "Bilgisayar işlerinde (klasör, kurulum) danışman A/B seçeneği sunar: Claude Code mu yapsın, sen mi?",
+        "Sohbete getir: `tripo doctor` ve `tripo balance` çıktısının ekran görüntüsü (anahtar görünmesin)."
       ],
       "bitti_sayilir": [
-        "Boş three.js sahnesi tarayıcıda açılıyor.",
-        "Tripo komutu yanıt veriyor."
+        "Boş sahne tarayıcıda açılıyor.",
+        "`tripo doctor` ve `tripo balance` çalışıyor.",
+        "Kit dosyaları proje klasöründe.",
+        "CLAUDE.md proje kökünde."
       ],
       "video": "",
-      "dosyalar": [],
+      "dosyalar": [
+        { "ad": "1-DANISMAN-TALIMATI.md", "url": "./kit/1-DANISMAN-TALIMATI.md", "not": "Project kurulumu ve ilk Claude Code promptu" },
+        { "ad": "5-CLAUDE.md", "url": "./kit/5-CLAUDE.md", "not": "Kökte CLAUDE.md olacak dosya" }
+      ],
       "sapma_notu": ""
     },
     {
       "id": 1,
       "ad": "Anlama ve araştırma",
       "kisa": "Görevi ve veriyi anla",
-      "amac": "Görevi ve elindeki veriyi anlamak; neyin gerçek veri, neyin oyun kuralı olacağını baştan görmek.",
+      "amac": "Görevi ve veriyi anlamak.",
       "yapilacaklar": [
-        "Görev sayfasını baştan sona oku; anlamadığın yerleri not et.",
-        "Kaynaklar sayfasından en az 3 veri kaynağı seç.",
-        "Seçtiğin her kaynak için \"oyunda neye dönüşür\" notu yaz.",
-        "Gerçek bir Ay ya da Mars iniş bölgesi seç ve neden seçtiğini yaz.",
-        "Kullanacağın her bilginin kaynağını bağlantısıyla birlikte kaydet."
+        "Görevi oku (Görev sayfası ve 2-GOREV-VE-CEKIRDEK.md).",
+        "4-VERI-KAYNAKLARI.md'den en az 3 kaynak seç; her biri için \"simülasyonda neye dönüşür\" notu yaz.",
+        "Karar kartları: bölge (Ay kutbu / Mars ovası / diğer), kısa hikâye, kaynak seçimi."
       ],
       "bitti_sayilir": [
-        "Takımın 1 sayfalık araştırma özeti yazıldı.",
-        "Kullanılacak kaynaklar bağlantılarıyla listelendi.",
-        "İniş bölgesi seçildi."
+        "1 sayfalık araştırma özeti yazıldı (Claude Code `kit/` dışında `arastirma.md` dosyasına yazar).",
+        "En az 3 kaynak listelendi.",
+        "Bölge seçildi.",
+        "Kararlar karar günlüğüne işlendi."
       ],
       "video": "",
-      "dosyalar": [],
+      "dosyalar": [
+        { "ad": "2-GOREV-VE-CEKIRDEK.md", "url": "./kit/2-GOREV-VE-CEKIRDEK.md", "not": "Görev ve bölge kartları" },
+        { "ad": "4-VERI-KAYNAKLARI.md", "url": "./kit/4-VERI-KAYNAKLARI.md", "not": "Veri kaynakları ve dürüstlük kuralı" }
+      ],
       "sapma_notu": ""
     },
     {
       "id": 2,
       "ad": "Planlama",
       "kisa": "Kurallar ve yerleşim",
-      "amac": "Oyunun kuralını ve yerleşimini çizmek; kod yazmadan önce ne yapılacağı kâğıt üstünde netleşsin.",
+      "amac": "Kuralları ve yerleşimi çizmek.",
       "yapilacaklar": [
-        "Modül listesini çıkar: yaşam, enerji, su, gıda, laboratuvar, koridor ve gerekenler.",
-        "Her modül için neye ihtiyaç duyduğunu ve ne ürettiğini yaz.",
-        "Bağlanma kurallarını belirle: hangi modüller yan yana gelince verim kazanır ya da kaybeder.",
-        "Göstergeler listesini çıkar (enerji, oksijen, su, gıda, mürettebat sağlığı vb.).",
-        "Görev başarı yüzdesinin nasıl hesaplanacağını yaz.",
-        "Tek ekran gösterge paneli için kaba bir taslak çiz.",
-        "Kural tablosunda gerçek veriye dayanan kuralları ve oyun kurallarını ayrı sütunlarda yaz."
+        "Karar kartı: simülasyon süresi (7 / 10 / 14 gün; öneri 10).",
+        "Karar kartı: modül listesi (6–8 modül: habitat, enerji, su, sera, laboratuvar, koridor, depo…).",
+        "Karar kartı: bağlanma ve komşuluk tablosu.",
+        "Karar kartı: başarı formülü ve kaybetme koşulu.",
+        "Karar kartı: tek gösterge paneli taslağı.",
+        "Gerçek veriden gelen kuralı ve takımın uydurduğu oyun kuralını ayrı sütunlarda yaz."
       ],
       "bitti_sayilir": [
-        "Kural tablosu hazır; veri ve oyun kuralı ayrı sütunlarda.",
-        "Ekran taslağı hazır.",
-        "Takım planı onayladı."
+        "Kural tablosu (`kurallar.md`) ve ekran taslağı hazır.",
+        "Takım onayladı.",
+        "Kararlar günlükte."
       ],
       "video": "",
-      "dosyalar": [],
+      "dosyalar": [
+        { "ad": "2-GOREV-VE-CEKIRDEK.md", "url": "./kit/2-GOREV-VE-CEKIRDEK.md", "not": "5 kural çekirdek ve başlangıç değerleri" },
+        { "ad": "3-FAZLAR.md", "url": "./kit/3-FAZLAR.md", "not": "Faz 2 karar kartları" }
+      ],
       "sapma_notu": ""
     },
     {
       "id": 3,
       "ad": "Varlıklar",
       "kisa": "3B modüller",
-      "amac": "Habitatın 3B modüllerini üretmek ve oyuna hazır hâle getirmek.",
+      "amac": "Kendi tasarladığınız modülleri 3B modele çevirmek.",
       "yapilacaklar": [
-        "Her modül için bir eskiz ya da kısa bir metin tarifi hazırla.",
-        "Claude ile her modül için üretim promptu yaz.",
-        "Üretmeden önce `--dry-run` ile kredi tahmini al.",
-        "Tripo CLI ile modeli üret.",
-        "Modeli düşük poligona indir; hedef modül başına yaklaşık 25 bin üçgen civarı.",
-        "Modeli GLB olarak projenin varlıklar klasörüne kaydet.",
-        "Kredi sınırı koy; tek seferde çok model üretme, önce bir modülü deneyip sonucu gör."
+        "Başlangıçta `tripo doctor` ve `tripo balance` komutlarını tekrar çalıştır.",
+        "Her modül için eskiz çiz (kara kalem, boyalı kalem ya da Flow/Gemini görseli olabilir) ve `eskizler/` klasörüne koy.",
+        "Claude Code'a `tripo --help` ile görselden model üretme seçeneği olup olmadığını kontrol ettir. Yoksa eskizi sohbetle metin tarifine çevir.",
+        "Önce deneme: `--dry-run` ile kredi tahmini al, sonra tek modeli üret ve tarayıcıda gör.",
+        "Beğenirsen kalanları üret. Kredi sınırını karar günlüğüne yaz ve Claude Code'a \"bu sınırı aşma\" de.",
+        "Çıktıyı GLB olarak `varliklar/` içine koy. Poligonu yaklaşık 25 bin üçgen civarında tut.",
+        "Her dosyayı `varliklar/KAYITLAR.md` içine yaz: ad, nasıl üretildi, tarih, eskiz.",
+        "Yedek plan: model beklendiği gibi çıkmazsa basit bloklar (küp, silindir) ve en fazla 1–2 Tripo modeli. Hazır kütüphaneden model alırsan lisansını (tercihen CC0) kayda yaz.",
+        "Karar kartları: stil (gerçekçi / stilize), modül sayısı (3–5), hangi yapı Tripo'dan, hangisi basit blok.",
+        "Not: Statik modüller için rig ve animasyon gerekmez. Tripo yürünebilir iç mekân üretmez; iç mekân plan ve alan mantığıyla kodda çözülür."
       ],
       "bitti_sayilir": [
-        "Tüm modüller GLB olarak üretildi.",
-        "Modüller three.js sahnesinde görünüyor."
+        "Seçilen modüller GLB olarak üretildi ve three.js sahnesinde görünüyor.",
+        "Kayıt dosyası (`varliklar/KAYITLAR.md`) dolu.",
+        "Harcanan kredi not edildi."
       ],
       "video": "",
-      "dosyalar": [],
+      "dosyalar": [
+        { "ad": "3-FAZLAR.md", "url": "./kit/3-FAZLAR.md", "not": "Tripo adımları ve yedek plan" },
+        { "ad": "5-CLAUDE.md", "url": "./kit/5-CLAUDE.md", "not": "Kredi koruması ve performans kuralları" }
+      ],
       "sapma_notu": ""
     },
     {
       "id": 4,
       "ad": "Çekirdek",
       "kisa": "Simülasyon mantığı",
-      "amac": "Simülasyonun mantığını kurmak: yerleşim, kaynaklar, zaman ve olaylar birlikte çalışsın.",
+      "amac": "Simülasyon mantığını kurmak.",
       "yapilacaklar": [
-        "Modül yerleştirmeyi yap.",
-        "Bağlanma ve komşuluk kurallarını koda dök.",
-        "Kaynak dengesini kur: enerji, oksijen, su, gıda.",
-        "Zamanın ilerlemesini ekle (tur, gün ya da saniye).",
-        "Olaylar ekle; örneğin güneş fırtınası.",
-        "Görev başarı yüzdesini hesapla ve güncelle."
+        "Modül yerleştirme: ızgara, yeşil/kırmızı önizleme.",
+        "Koridorla bağlanma kontrolü.",
+        "Komşuluk ve bölge çarpanları.",
+        "Günlük kaynak dengesi (oksijen, su, yiyecek, güç).",
+        "Zaman ilerlemesi.",
+        "Olaylar: örneğin güneş fırtınası, 4-VERI-KAYNAKLARI.md'deki gerçek bir kayıttan.",
+        "Başarı yüzdesi.",
+        "Karar kartları: denge sayıları, olay sıklığı."
       ],
       "bitti_sayilir": [
         "Yerleşim değişince sayılar değişiyor.",
-        "Kaybetme ve kazanma durumu var."
+        "Bağlantısız modül üretmiyor.",
+        "Seçilen sürede kazanma / kaybetme durumu var."
       ],
       "video": "",
-      "dosyalar": [],
+      "dosyalar": [
+        { "ad": "2-GOREV-VE-CEKIRDEK.md", "url": "./kit/2-GOREV-VE-CEKIRDEK.md", "not": "Kurallar ve başarı formülü" },
+        { "ad": "4-VERI-KAYNAKLARI.md", "url": "./kit/4-VERI-KAYNAKLARI.md", "not": "Olaylar için gerçek kayıtlar" }
+      ],
       "sapma_notu": ""
     },
     {
       "id": 5,
       "ad": "Arayüz",
       "kisa": "Tek ekran gösterge",
-      "amac": "Oyuncunun durumu tek bakışta okuyabildiği tek ekranlık bir gösterge paneli.",
+      "amac": "Tek ekranda okunabilir gösterge paneli.",
       "yapilacaklar": [
-        "Tüm göstergeleri tek panelde topla.",
-        "Yazı yerine simge ve renk kullan.",
-        "Kritik durumda yanıp sönen bir uyarı ekle.",
-        "Harita ekleyeceksen işe yarasın; yaramıyorsa hiç koyma.",
-        "Kütüphane bölümünde kaynağı gösterilmiş bilgiler sun."
+        "En fazla 6 gösterge; her birinde bar, sayı ve akış.",
+        "Kritik seviyede kırmızı yanıp sönme.",
+        "Modül üstünde verim yüzdesi ve uyarı ikonu.",
+        "Başarı yüzdesi sürekli görünür.",
+        "Harita yalnızca işe yarıyorsa.",
+        "Kütüphane / bilgi bölümünde kaynaklı bilgi.",
+        "Karar kartları: gösterge seçimi, uyarı dili, renkler."
       ],
       "bitti_sayilir": [
-        "Oyunu ilk kez açan biri açıklama olmadan durumu okuyabiliyor."
+        "Açıklama olmadan yeni biri durumu okuyabiliyor."
       ],
       "video": "",
-      "dosyalar": [],
+      "dosyalar": [
+        { "ad": "2-GOREV-VE-CEKIRDEK.md", "url": "./kit/2-GOREV-VE-CEKIRDEK.md", "not": "Tasarım ilkeleri" }
+      ],
       "sapma_notu": ""
     },
     {
       "id": 6,
       "ad": "Test ve cila",
       "kisa": "Hatasız ve anlaşılır",
-      "amac": "Oyunu hatasız ve anlaşılır hâle getirmek.",
+      "amac": "Hatasız ve anlaşılır bir uygulama.",
       "yapilacaklar": [
-        "Takım dışından 2 kişiye oyunu test ettir; ne zorlandıklarını not et.",
-        "Bulunan hataları bir listede topla ve tek tek kapat.",
-        "Kural dengesini ayarla; oyun ne çok kolay ne imkânsız olsun.",
-        "Oyunu telefonda ve bilgisayarda dene.",
-        "Performansa bak: donma ya da takılma var mı?"
+        "Takım dışından 2 kişiye denet.",
+        "Hataları listele.",
+        "Dengeyi ayarla.",
+        "Telefonda ve bilgisayarda dene.",
+        "Donma var mı bak."
       ],
       "bitti_sayilir": [
         "Test notları yazıldı.",
-        "Listelenen düzeltmeler tamamlandı."
+        "Belirlenen hatalar giderildi."
       ],
       "video": "",
-      "dosyalar": [],
+      "dosyalar": [
+        { "ad": "3-FAZLAR.md", "url": "./kit/3-FAZLAR.md", "not": "Faz 6 maddeleri" }
+      ],
       "sapma_notu": ""
     },
     {
       "id": 7,
       "ad": "Yayın ve sunum",
       "kisa": "Paylaş",
-      "amac": "Oyunu herkesin açabileceği bir adreste yayınlamak ve sunumu hazırlamak.",
+      "amac": "Paylaşmak.",
       "yapilacaklar": [
-        "Oyunu çevrimiçi yayınla (GitHub Pages ya da benzeri).",
-        "GitHub Pages için: proje dosyalarını bir GitHub deposuna yükle.",
-        "Depoda Settings → Pages bölümünde yayın kaynağı olarak main dalını ve kök klasörü (root) seç.",
-        "Birkaç dakika bekle, verilen adresi telefonda ve bilgisayarda aç; bağlantıların göreli olduğundan emin ol.",
-        "Kısa sunumu hazırla: problem, veri, kurallar, ekran görüntüleri, öğrenilenler.",
-        "Karar günlüğünü sunuma ekle."
+        "GitHub Pages'e yayınla: Claude Code `gh` ile yapar; giriş için `gh auth login`. Push ve yayın için her seferinde onay istenir.",
+        "Kısa sunum hazırla: problem, veri, kurallar, ekran görüntüleri, öğrenilenler.",
+        "Karar günlüğünü ve kaynak kayıtlarını ekle."
       ],
       "bitti_sayilir": [
         "Herkesin açabileceği bağlantı çalışıyor.",
         "Sunum hazır."
       ],
       "video": "",
-      "dosyalar": [],
+      "dosyalar": [
+        { "ad": "3-FAZLAR.md", "url": "./kit/3-FAZLAR.md", "not": "Faz 7 maddeleri" },
+        { "ad": "1-DANISMAN-TALIMATI.md", "url": "./kit/1-DANISMAN-TALIMATI.md", "not": "Devir notu ve karar günlüğü şablonları" }
+      ],
       "sapma_notu": ""
     }
   ]

@@ -112,7 +112,10 @@
     if (sekme === 'dosyalar') {
       var d = (f.dosyalar || []).filter(function (x) { return x && Y.guvenliUrl(x.url); });
       if (!d.length) return '<p class="bos">Bu faz için ek dosya yok.</p>';
-      return '<ul class="liste">' + d.map(function (x) { return '<li>' + Y.baglanti(x.url, x.ad || x.url) + '</li>'; }).join('') + '</ul>';
+      return '<p>Bu fazla ilgili başlangıç kiti dosyaları:</p><ul class="indirmeler">' + d.map(function (x) {
+        return '<li>' + Y.baglanti(x.url, x.ad || x.url, 'indir', x.indir !== false) +
+          (x.not ? ' <span class="kime">' + Y.fmt(x.not) + '</span>' : '') + '</li>';
+      }).join('') + '</ul>';
     }
     if (sekme === 'sapma') {
       var s = (f.sapma_notu || '').trim();

@@ -10,6 +10,8 @@
         return '<p>' + Y.fmt(b.metin) + '</p>';
       case 'liste':
         return '<ul class="liste">' + (b.ogeler || []).map(function (o) { return '<li>' + Y.fmt(o) + '</li>'; }).join('') + '</ul>';
+      case 'uyari':
+        return '<p class="kutu kutu-uyari"><strong>Dikkat:</strong> ' + Y.fmt(b.metin) + '</p>';
       case 'not':
         return '<p class="kutu kutu-not">' + Y.fmt(b.metin) + '</p>';
       case 'tablo':
@@ -18,7 +20,8 @@
           '</tr></thead><tbody>' +
           (b.satirlar || []).map(function (r) {
             return '<tr>' + r.map(function (c, i) {
-              return i === 0 ? '<th scope="row">' + Y.fmt(c) + '</th>' : '<td>' + Y.fmt(c) + '</td>';
+              var et = ' data-etiket="' + Y.esc((b.basliklar || [])[i] || '') + '"';
+              return i === 0 ? '<th scope="row">' + Y.fmt(c) + '</th>' : '<td' + et + '>' + Y.fmt(c) + '</td>';
             }).join('') + '</tr>';
           }).join('') + '</tbody></table></div>';
       default:

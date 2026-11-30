@@ -298,7 +298,6 @@ table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 32
 th, td { text-align: left; vertical-align: top; padding: .65rem .85rem; border-top: 1px solid var(--toz-2); }
 thead th { border-top: 0; font-family: var(--mono); font-size: .78rem; font-weight: 600; color: var(--kum); background: var(--zemin); }
 tbody th { font-weight: 650; }
-td:last-child:not(:nth-child(2)) { font-family: var(--mono); color: var(--kum); white-space: nowrap; }
 
 /* Dar ekranda tabloyu yığılmış kartlara çevir */
 @media (max-width: 559px) {
@@ -307,7 +306,7 @@ td:last-child:not(:nth-child(2)) { font-family: var(--mono); color: var(--kum); 
   tr { display: block; border-top: 1px solid var(--toz-2); padding: .6rem .85rem; }
   tbody tr:first-child { border-top: 0; }
   th, td { display: block; border: 0; padding: .1rem 0; }
-  td:last-child:not(:nth-child(2))::before { content: "Önerilen kişi: "; font-family: var(--govde); color: var(--regolit); }
+  td + td::before { content: attr(data-etiket) ": "; color: var(--regolit); }
 }
 
 /* ---------- Kaynaklar ---------- */
@@ -333,6 +332,15 @@ td:last-child:not(:nth-child(2)) { font-family: var(--mono); color: var(--kum); 
   margin-bottom: .6rem;
 }
 .grup + .kutu-uyari { margin-top: 2.5rem; }
+.kaynak.genis { grid-column: 1 / -1; }
+.kit-ic { display: grid; gap: .5rem 2rem; margin-bottom: 1rem; }
+@media (min-width: 760px) { .kit-ic { grid-template-columns: 1fr 1fr; } }
+.indirmeler { list-style: none; margin: 0 0 1em; padding: 0; }
+.indirmeler li { padding: .45rem 0; border-top: 1px dashed var(--toz-2); }
+.indirmeler li:first-child { border-top: 0; }
+.indir { font-family: var(--mono); font-size: .9rem; font-weight: 650; overflow-wrap: anywhere; }
+.indir::before { content: "↓ "; }
+.kime { display: block; font-size: .85rem; color: var(--regolit); }
 
 /* ---------- Yol haritası ---------- */
 .ilerleme-kap { margin-bottom: 1.25rem; max-width: 34rem; }

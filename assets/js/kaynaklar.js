@@ -8,12 +8,22 @@
     var bag = k.url
       ? Y.baglanti(k.url, k.url_metni || 'Kaynağı aç', 'kart-baglanti')
       : '<p class="kart-baglanti yok">' + Y.fmt(k.url_notu || 'Bağlantı yok') + '</p>';
-    return '<li class="kart kaynak kraterli' + (k.yakinda ? ' yakinda' : '') + '">' +
+    var dosyalar = (k.dosyalar || []).length
+      ? '<p class="etiket">İndir</p><ul class="indirmeler">' + k.dosyalar.map(function (f) {
+          return '<li>' + Y.baglanti(f.url, f.ad, 'indir', true) +
+            (f.kime ? ' <span class="kime">' + Y.fmt(f.kime) + '</span>' : '') + '</li>';
+        }).join('') + '</ul>'
+      : '';
+    var adimlar = (k.adimlar || []).length
+      ? '<p class="etiket">Nasıl kullanılır?</p><ol class="liste">' + k.adimlar.map(function (a) { return '<li>' + Y.fmt(a) + '</li>'; }).join('') + '</ol>'
+      : '';
+    return '<li class="kart kaynak kraterli' + (k.yakinda ? ' yakinda' : '') + (k.genis ? ' genis' : '') + '">' +
       (k.yakinda ? '<span class="rozet">Yakında</span>' : '') +
       '<h3>' + Y.fmt(k.ad) + '</h3>' +
       '<p>' + Y.fmt(k.ne_ise_yarar) + '</p>' +
-      '<p class="oyunda"><span class="etiket">Oyunda</span> ' + Y.fmt(k.oyunda) + '</p>' +
+      '<p class="oyunda"><span class="etiket">Simülasyonda</span> ' + Y.fmt(k.oyunda) + '</p>' +
       (k.not ? '<p class="kutu kutu-not">' + Y.fmt(k.not) + '</p>' : '') +
+      (dosyalar || adimlar ? '<div class="kit-ic">' + (dosyalar ? '<div>' + dosyalar + '</div>' : '') + (adimlar ? '<div>' + adimlar + '</div>' : '') + '</div>' : '') +
       bag + '</li>';
   }
 
