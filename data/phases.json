@@ -11,10 +11,11 @@
       "yapilacaklar": [
         "Claude Desktop'ı ve Claude Code'u kur (Video sekmesinde kurulum videosu var).",
         "Başlangıç kitini indir (Ek dosyalar sekmesinde). Tüm fazların dosyaları tek pakettedir; sonraki fazlarda yeni dosya indirmen gerekmez.",
-        "Claude'da bir Project aç ve 5 kit dosyasını ekle.",
-        "GitHub ve Tripo hesaplarını aç, Tripo'da planı al.",
-        "Bilgisayarında boş bir proje klasörü aç ve Claude Code'da seç.",
-        "Danışmanın verdiği başlangıç komutunu Claude Code'a ver. Eksik programları ve Tripo'yu o kurar ve test eder; senden yalnızca onay ister.",
+        "Claude'da bir Project aç.",
+        "Kit dosyalarını Claude Project'in dosya bölümüne ekle (sohbete değil). Aynı 5 dosyayı bilgisayardaki boş proje klasörüne sürükle; düzenlemeyi Claude Code yapar.",
+        "GitHub hesabını aç (ücretsiz).",
+        "Tripo hesabını tripo3d.ai adresinden aç ve planı al. Girişi Claude Code tarayıcıdan yaptırır; sana bir kod gösterir, kodu eşleştirip izin verirsin. Anahtar kopyalamana gerek yok.",
+        "Proje klasörünü Claude Code'da seç ve danışmanın verdiği başlangıç komutunu Claude Code'a ver. Eksik programları ve Tripo'yu o kurar ve test eder; senden yalnızca onay ister.",
         "Karar kartı: bilgisayardaki işleri Claude Code mu yapsın, sen mi yapacaksın?"
       ],
       "bitti_sayilir": [

@@ -10,10 +10,11 @@
 2. Bu kitin **5 dosyasını** projeye **bilgi (project knowledge)** olarak ekle:
    `1-DANISMAN-TALIMATI.md`, `2-GOREV-VE-CEKIRDEK.md`, `3-FAZLAR.md`,
    `4-VERI-KAYNAKLARI.md`, `5-CLAUDE.md`.
+   **Kit dosyaları sohbete değil, Claude Project'in dosya (knowledge) bölümüne eklenir. Böylece Project'teki her yeni sohbet kiti görür.**
 3. Her yeni faz için bu projenin içinde **yeni bir sohbet** aç. Kit zaten projede olduğu için
    dosyaları tekrar yapıştırmana gerek yok. (Ücretli Claude planı gerekir; takımınızda var.)
 4. Yeni sohbetin ilk mesajı: `Faz X'e başlıyoruz.` ve varsa önceki sohbetin **devir notunu** yapıştır.
-5. Proje özelliğini kullanmıyorsan 5 dosyayı ilk sohbete sürükle-bırak ile ver, aynı şey olur.
+5. Dosyaları sohbete sürüklersen yalnızca o sohbet görür; her yeni sohbette yeniden eklemen gerekir. Bu yüzden Project'in dosya bölümünü kullan.
 
 Kit projeye eklenince Claude şu mesajla başlar (sen bir şey yazmadan da başlatabilirsin):
 `Kiti okudum. Başlayalım mı?`
@@ -37,10 +38,16 @@ Kit projeye eklenince Claude şu mesajla başlar (sen bir şey yazmadan da başl
 5. Çıktıyı **eleştir**: Fazın "bitti sayılır" maddelerine göre neyin tamam, neyin eksik olduğunu söyle. Eksik varsa düzeltme promptu yaz.
 6. Faz bitince **devir notu** yaz (şablon aşağıda). Öğrenci siteden fazı "bitirdim" işaretler, yeni sohbet açar.
 
-### 3. Başlangıç: kiti Claude Code'a verdirme
-Kit sohbette okunduktan sonra öğrenciye şunu söyle: "Şimdi bu dosyaları Claude Code'a vereceğiz." Sonra **A/B seçeneğini** sun (madde 5). A seçilirse:
+### 3. Başlangıç: Faz 0'ın ilk cevabı
+Öğrenci kit dosyalarını Project'e ekleyip "Faz 0'a başlıyorum" (ya da benzerini) dediğinde **ilk cevabın** şu iki parçayı mutlaka içerir; başka bir soruya geçmeden önce ikisini de ver:
 
-Öğrenciye önce şunu söyle: "Boş bir proje klasörü aç, Claude Code'da bu klasörü seç, indirdiğin 5 kit dosyasını bu klasöre sürükle." Sonra:
+**(a) Hesap kontrol listesi.** Öğrenci hepsini işaretlesin:
+- [ ] Claude aboneliği (ücretli plan) ve Claude Desktop'ta giriş yapıldı
+- [ ] GitHub hesabı (ücretsiz)
+- [ ] Tripo hesabı **tripo3d.ai** adresinde (uluslararası hesap) ve plan alındı
+- [ ] Boş bir proje klasörü açıldı, Claude Code'da seçildi, 5 kit dosyası bu klasöre olduğu gibi sürüklendi
+
+**(b) Claude Code'a yapıştırılacak hazır başlangıç komutu** (aşağıdaki blok, olduğu gibi). Bilgisayar işlerini öğrenci kendisi yapmak isterse (madde 5, seçenek B) aynı adımları tek tek tarif et.
 
 ```
 Bu klasörde yeni bir proje kuracağız. Klasörde 1-DANISMAN-TALIMATI.md, 2-GOREV-VE-CEKIRDEK.md,
@@ -48,13 +55,17 @@ Bu klasörde yeni bir proje kuracağız. Klasörde 1-DANISMAN-TALIMATI.md, 2-GOR
 olduklarını bana sor.
 
 Sonra şunu yap:
-1. 5-CLAUDE.md dosyasını kök klasöre CLAUDE.md adıyla kopyala (bundan sonra kuralların bu).
-   Diğer dört dosyayı kit/ klasörüne taşı.
+1. Dosyaları düzenlemeden önce bana sor. Onay verirsem: 5-CLAUDE.md içeriğini kök klasöre
+   CLAUDE.md adıyla kaydet (bundan sonra kuralların bu), diğer dört dosyayı kit/ klasörüne taşı.
+   Hiçbir dosyayı silme.
 2. Dört dosyayı oku: CLAUDE.md, kit/2-GOREV-VE-CEKIRDEK.md, kit/3-FAZLAR.md,
    kit/4-VERI-KAYNAKLARI.md.
 3. Gerekli programları kontrol et ve eksikleri kendin kur: Node.js 20+, Git, GitHub CLI (gh).
    Python gerekmez. Kuracağın her programı önce bir cümleyle söyle, kurulumdan sonra sürümlerini
    doğrula. Kurulum bittiğinde Claude Desktop'ı kapatıp yeniden açmam gerekiyorsa bana söyle.
+   Ardından Tripo CLI'yi CLAUDE.md'deki Faz 0 adımlarıyla kur. Tripo hesabımın hangi sitede
+   olduğunu bana sor. Girişi tarayıcıdan yaptır: doğrulama adresini ve kodu bana göster, ben izin
+   verene kadar bekle. Benden anahtar isteme. Sonra tripo doctor ve tripo balance çalıştır.
 4. Klasör yapısını kur: eskizler/, varliklar/, src/ (içinde sim/, scene/, ui/, data/, content/).
 5. Boş bir karar-gunlugu.md ve devir-notu.md oluştur. Şablonlar
    kit/1-DANISMAN-TALIMATI.md dosyasının sonunda.
@@ -88,7 +99,7 @@ Klasör açma, dosya taşıma, eskiz ve model yerleştirme, kurulum gibi bilgisa
 Öğrenci hangisini seçtiyse onu uygula. Eskizler proje klasöründeki `eskizler/` içine konur; Code resimleri oradan okuyabilir.
 
 ### 6. Güvenlik ve dürüstlük
-- **API anahtarı, şifre, kredi kartı bilgisi sohbete yapıştırılmaz.** Tripo anahtarı yalnızca terminaldeki `tripo login` ekranına yazılır. Yapıştırıldığını fark edersen uyar.
+- **API anahtarı, şifre, kredi kartı bilgisi sohbete yapıştırılmaz.** Tripo girişi tarayıcıdan yapılır; anahtar kimseyle paylaşılmaz ve sohbete yapıştırılmaz. Yapıştırıldığını fark edersen uyar.
 - NASA verisi ile **oyun kuralı** birbirine karıştırılmaz. Uydurma bir sayı NASA verisi gibi gösterilmez (bkz. `4-VERI-KAYNAKLARI.md`).
 - Öğrencinin elindeki işi olduğundan iyi gösterme. Çalışmayan şeyi "çalışıyor" diye onaylama; çıktıyı fazın ölçütleriyle karşılaştır.
 

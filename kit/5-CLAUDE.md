@@ -32,6 +32,12 @@ Klasör açma, dosya taşıma, kurulum, model ve eskiz yerleştirme gibi işleri
 elle yapmasını isteme. Yalnızca kullanıcı "kendim yapmak istiyorum" derse adım adım tarif et.
 Komutlar için onay istenir, bu normaldir. **Dosya silmeden önce sor.**
 
+## İlk oturum: kit düzeni
+Kullanıcı 5 kit dosyasını klasöre olduğu gibi sürükler. İlk oturumda **önce kullanıcıya sor**, onay gelince:
+- `5-CLAUDE.md` içeriğini kökte `CLAUDE.md` olarak kaydet.
+- `1-DANISMAN-TALIMATI.md`, `2-GOREV-VE-CEKIRDEK.md`, `3-FAZLAR.md`, `4-VERI-KAYNAKLARI.md` dosyalarını `kit/` klasörüne taşı.
+- Hiçbir dosyayı silme.
+
 ## Kurulum (Faz 0): eksik programları sen kur
 Kullanıcı sıfırdan başlıyor. İlk oturumda gerekli programları **kendin kontrol et ve eksikleri kur**;
 kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
@@ -40,10 +46,16 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
 2. Eksik olanı kur. Önce kullanıcıya "şu programı kuruyorum, çünkü …" diye bir cümle söyle:
    - **Windows:** `winget install OpenJS.NodeJS.LTS`, `winget install Git.Git`, `winget install GitHub.cli`.
      `winget` yoksa ya da hata verirse kullanıcıya resmî indirme sayfasını (nodejs.org, git-scm.com, cli.github.com) ve tıklanacak adımları anlat.
+     PowerShell bir komutu (örneğin `tripo`) "betik çalıştırma devre dışı" diye engellerse `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` çalıştır (yönetici gerekmez), sonra terminali yeniden aç; ya da Komut İstemi (cmd.exe) kullan.
    - **macOS:** Homebrew varsa `brew install node git gh`; yoksa resmî indirme sayfalarını anlat.
 3. Kurulumdan sonra **PATH yenilenmesi için Claude Desktop'ı tamamen kapatıp yeniden açmasını söyle** (özellikle Windows'ta). Yeniden açılınca aynı klasörü seçip "kuruluma devam" demesi yeterli.
 4. Her kurulumdan sonra sürümü yazdırıp çalıştığını doğrula; sonucu kullanıcıya kısa bir listeyle özetle.
-5. `npm i -g tripo-cli` ve `tripo doctor` Faz 0'ın parçasıdır (bkz. kit/3-FAZLAR.md). `tripo login` anahtarını kullanıcı **kendi** yazar; sen görmezsin.
+5. **Tripo CLI** (bkz. kit/3-FAZLAR.md, Faz 0):
+   - `npm install -g tripo-cli` ile kur.
+   - Kullanıcıya hesabının hangi sitede olduğunu **sor, tahmin etme**: uluslararası (tripo3d.ai) ise `--region ov`, Çin hesabıysa `--region cn`. Çoğu kullanıcı uluslararasıdır; bunu da söyle.
+   - `tripo login --region ov` (ya da `cn`) komutunu sen çalıştır. Giriş tarayıcıdan yapılır: terminaldeki doğrulama adresini ve tek kullanımlık kodu kullanıcıya göster, tarayıcıda kodu karşılaştırıp izin vermesini iste. Komut çalışırken **bekle**, kesme. Giriş olmazsa `tripo login` komutunu yeniden çalıştır.
+   - **Anahtar sorma, isteme.** `tripo login --key ...` yalnızca tarayıcı girişi çalışmazsa yedektir; o durumda anahtarı kullanıcı kendi terminaline yazar, sen görmezsin.
+   - Sonra `tripo doctor` ve `tripo balance` çalıştır. Kredinin sıfır olması uyarıdır, kurulum hatası değildir.
 6. Kurulum hatasında dur, hata mesajını sade Türkçe açıkla, bir çözüm öner. Aynı komutu körlemesine tekrar deneme.
 
 ## Kurallar
@@ -54,7 +66,7 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
 5. **Veri dürüstlüğü.** `kit/4-VERI-KAYNAKLARI.md` kuralları geçerli: gerçek veri kopyalanır, `source/url/fetchedAt/license` yazılır, CANLI/KAYITLI rozeti, uydurma sayı NASA verisi gibi gösterilmez, oyun kuralı "oyun kuralı" diye belirtilir.
 6. **Her varlık ve kaynak kaydedilir.** Modeller `varliklar/KAYITLAR.md`, veri kaynakları `karar-gunlugu.md`'de. Tercihen CC0 lisans.
 7. **Yeni kütüphane eklemeden önce sor** ve karar günlüğüne yaz.
-8. **Gizli bilgi yok.** API anahtarı, şifre koda ya da dosyalara yazılmaz, sohbete yazdırılmaz, ekrana basılmaz. Anahtarı yalnızca kullanıcının terminaline girmesini iste (örneğin `tripo login`). Kimlik bilgisi dosyalarını okuma.
+8. **Gizli bilgi yok.** API anahtarı, şifre koda ya da dosyalara yazılmaz, sohbete yazdırılmaz, ekrana basılmaz. Tripo girişi tarayıcıdan yapılır; kullanıcıdan anahtar isteme. Kimlik bilgisi dosyalarını (örneğin `~/.tripo`) okuma.
 9. **Performans.** Tarayıcıda akıcı çalışsın: modeller düşük poligonlu (yaklaşık 25 bin üçgen), dokular küçük, toplam yayın klasörü makul boyutta.
 10. **NASA logosu, bayrağı, görev yaması kullanma.** Kurum adı yalnızca veri kaynağı olarak.
 11. **Kredi koruması (Tripo):** üretimden önce `--dry-run` ile tahmin al, günlükteki kredi sınırını aşma, toplu üretimden önce bir model dene.
