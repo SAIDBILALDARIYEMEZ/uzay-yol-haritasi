@@ -24,7 +24,52 @@
         "Kit dosyaları klasörde.",
         "CLAUDE.md dosyası proje klasöründe."
       ],
-      "video": "https://youtu.be/j6iM7b4BY2A",
+      "video": [
+        {
+          "url": "https://youtu.be/j6iM7b4BY2A",
+          "baslik": "1. Claude Desktop ve Claude Code kurulumu"
+        },
+        {
+          "url": "https://youtu.be/IzrfM7hR6Vk",
+          "baslik": "2. Proje yükleme ve projeye başlama"
+        }
+      ],
+      "baglantilar": [
+        {
+          "ad": "Claude",
+          "url": "https://claude.ai",
+          "not": "Claude sohbeti ve Project"
+        },
+        {
+          "ad": "Claude Desktop indir",
+          "url": "https://claude.com/download",
+          "not": "Masaüstü uygulaması"
+        },
+        {
+          "ad": "Claude Code",
+          "url": "https://claude.com/product/claude-code",
+          "not": "Kod yazan ve bilgisayarda işleri yapan Claude"
+        },
+        {
+          "ad": "Anthropic",
+          "url": "https://www.anthropic.com",
+          "not": "Claude'u geliştiren şirket"
+        },
+        {
+          "ad": "GitHub",
+          "url": "https://github.com",
+          "not": "Ücretsiz hesap; yayın aşamasında gerekecek"
+        },
+        {
+          "ad": "GitHub'a kaydol",
+          "url": "https://github.com/signup"
+        },
+        {
+          "ad": "Tripo 3D",
+          "url": "https://www.tripo3d.ai",
+          "not": "3B model üretimi için hesap"
+        }
+      ],
       "dosyalar": [
         {
           "ad": "Başlangıç kitini indir (hepsi, .zip)",

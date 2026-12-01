@@ -109,23 +109,38 @@
         '<h3 class="kucuk-baslik">Bitti sayılır</h3>' + liste(f.bitti_sayilir, 'kontrol');
     }
     if (sekme === 'video') {
-      var v = Y.guvenliUrl(f.video || '');
-      var yt = youtubeId(v);
-      if (yt) {
-        return '<div class="video-kap"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?rel=0"' +
-          ' title="' + Y.esc(f.ad) + ' videosu" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"' +
-          ' allow="encrypted-media; picture-in-picture; fullscreen"></iframe></div>' +
-          '<p class="soluk video-alt">Oynatılmazsa ' + Y.baglanti(v, 'YouTube\'da aç', '') + '.</p>';
-      }
-      if (v && Y.disMi(v)) {
-        return '<p>Bu fazın videosu dış bir sitede; yeni sekmede açılır.</p>' +
-          Y.baglanti(v, 'Videoyu aç', 'dugme dugme-ikincil');
-      }
-      return '<p class="bos">Video yakında.</p>';
+      // "video" tek bir adres ya da [{ url, baslik }] listesi olabilir.
+      var videolar = (Array.isArray(f.video) ? f.video : [f.video])
+        .map(function (x) { return typeof x === 'string' ? { url: x } : (x || {}); })
+        .filter(function (x) { return Y.guvenliUrl(x.url || ''); });
+      if (!videolar.length) return '<p class="bos">Video yakında.</p>';
+      return videolar.map(function (x) {
+        var v = Y.guvenliUrl(x.url);
+        var yt = youtubeId(v);
+        var bas = x.baslik ? '<h3 class="kucuk-baslik">' + Y.fmt(x.baslik) + '</h3>' : '';
+        if (yt) {
+          return '<div class="video-blok">' + bas +
+            '<div class="video-kap"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?rel=0"' +
+            ' title="' + Y.esc(x.baslik || f.ad + ' videosu') + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"' +
+            ' allow="encrypted-media; picture-in-picture; fullscreen"></iframe></div>' +
+            '<p class="soluk video-alt">Oynatılmazsa ' + Y.baglanti(v, 'YouTube\'da aç', '') + '.</p></div>';
+        }
+        if (Y.disMi(v)) {
+          return '<div class="video-blok">' + bas + '<p>Bu video dış bir sitede; yeni sekmede açılır.</p>' +
+            Y.baglanti(v, 'Videoyu aç', 'dugme dugme-ikincil') + '</div>';
+        }
+        return '';
+      }).join('');
     }
     if (sekme === 'dosyalar') {
       var d = (f.dosyalar || []).filter(function (x) { return x && Y.guvenliUrl(x.url); });
-      if (!d.length) return '<p class="bos">Bu faz için ek dosya yok. Başlangıç kiti Faz 0\'dadır.</p>';
+      var b = (f.baglantilar || []).filter(function (x) { return x && Y.guvenliUrl(x.url); });
+      var bHtml = b.length ? '<h3 class="kucuk-baslik">Bağlantılar</h3><ul class="indirmeler">' +
+        b.map(function (x) {
+          return '<li>' + Y.baglanti(x.url, x.ad || x.url, '') +
+            (x.not ? ' <span class="kime">' + Y.fmt(x.not) + '</span>' : '') + '</li>';
+        }).join('') + '</ul>' : '';
+      if (!d.length) return (bHtml ? '' : '<p class="bos">Bu faz için ek dosya yok. Başlangıç kiti Faz 0\'dadır.</p>') + bHtml;
       var anaDosyalar = d.filter(function (x) { return x.ana; });
       var digerleri = d.filter(function (x) { return !x.ana; });
       var h = anaDosyalar.map(function (x) {
@@ -139,7 +154,7 @@
               (x.not ? ' <span class="kime">' + Y.fmt(x.not) + '</span>' : '') + '</li>';
           }).join('') + '</ul>';
       }
-      return h;
+      return h + bHtml;
     }
     return '';
   }
