@@ -95,6 +95,12 @@
     return '<ul class="' + sinif + '">' + (ogeler || []).map(function (o) { return '<li>' + Y.fmt(o) + '</li>'; }).join('') + '</ul>';
   }
 
+  // youtu.be/ID ya da youtube.com/watch?v=ID → ID (yalnızca güvenli karakterler).
+  function youtubeId(u) {
+    var m = /^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})(?:[?&#].*)?$/.exec(u || '');
+    return m ? m[1] : '';
+  }
+
   function panelIcerik(f, sekme) {
     if (sekme === 'anlatim') {
       return (anlatimNotu ? '<p class="kutu kutu-not">' + Y.fmt(anlatimNotu) + '</p>' : '') +
@@ -104,8 +110,15 @@
     }
     if (sekme === 'video') {
       var v = Y.guvenliUrl(f.video || '');
+      var yt = youtubeId(v);
+      if (yt) {
+        return '<div class="video-kap"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?rel=0"' +
+          ' title="' + Y.esc(f.ad) + ' videosu" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"' +
+          ' allow="encrypted-media; picture-in-picture; fullscreen"></iframe></div>' +
+          '<p class="soluk video-alt">Oynatılmazsa ' + Y.baglanti(v, 'YouTube\'da aç', '') + '.</p>';
+      }
       if (v && Y.disMi(v)) {
-        return '<p>Bu fazın videosu dış bir sitede. Sayfaya gömülmez; yeni sekmede açılır.</p>' +
+        return '<p>Bu fazın videosu dış bir sitede; yeni sekmede açılır.</p>' +
           Y.baglanti(v, 'Videoyu aç', 'dugme dugme-ikincil');
       }
       return '<p class="bos">Video yakında.</p>';
@@ -223,6 +236,7 @@
 
   function modalKapandi() {
     acikFaz = null;
+    el.panel.innerHTML = ''; // video kapanınca çalmaya devam etmesin
     if (sonOdak && typeof sonOdak.focus === 'function') sonOdak.focus();
   }
 
